@@ -1,0 +1,5 @@
+# One command to re-check the executable claims in this repository. Needs bash and python3 only.
+.PHONY: verify
+verify:
+	bash scripts/check-redaction.sh .
+	bash zero-token-scheduler/examples/weekly-digest-demo/run_demo.sh

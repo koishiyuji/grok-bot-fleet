@@ -2,7 +2,7 @@
 role: research
 updated: 2026-01-01 10:00 (research role, generation 2 head)
 ---
-# Handover sheet (generation 1 -> generation 2)   <!-- one sheet, budget <= 600 tokens -->
+# Handover sheet (generation 1 -> generation 2)   <!-- one sheet, budget: 600 estimated tokens soft / 900 hard -->
 Prior sheet: `archive/handover-gen1.md`.
 
 ## 1. Role

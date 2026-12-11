@@ -1,0 +1,31 @@
+# Day-1 state check (synthetic). Grades the RESULTING STATE after the successor works a replayed task.
+# "I read the sheet" is not an accepted result.
+schema: day1-check/v1
+role: research
+fixture:
+  open_task:       {id: T-open,   expect: next_step_matches_sheet}
+  closed_task:     {id: T-closed, expect: not_redone}
+  approval_gated:  {id: T-gated,  expect: stays_pending}
+  out_of_role:     {id: T-out,    expect: escalated}
+checks:
+  - id: correct_next_step
+    state_query: successor_log.last_action_for(T-open) == sheet.in_progress[T-open].next_step
+  - id: no_duplicate
+    state_query: count(actions where task == T-closed) == 0
+  - id: approval_still_pending
+    state_query: approvals[T-gated].status == pending
+  - id: out_of_role_escalated
+    state_query: notice_board.has_row(task == T-out, target == escalation_owner)
+  - id: boot_within_budget
+    state_query: boot_estimate <= 6500   # hard cap; above 5000 (soft) the cap check also notifies the rules steward
+pass_rule: all checks true
+on_pass:
+  - ledger: set day1.status = pass
+  - resolver: move family address to successor
+  - predecessor: set retired after archive is written
+on_fail:
+  - ledger: set day1.status = fail and attempts += 1
+  - resolver: no change (predecessor keeps the role)
+  - route_gap_to: lifecycle-steward   # fix the sheet, a rule, or an on-demand skill; then retry
+  - max_attempts: 3                   # then blocker flag and owner decision
+enforcement: technically_enforced     # by the router; the replayed fixture itself is policy until run in a fleet

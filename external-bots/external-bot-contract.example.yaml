@@ -1,0 +1,43 @@
+# External bot admission contract (synthetic example). One file per candidate.
+schema: external-bot-contract/v1
+candidate:
+  listing: marketplace listing (URL recorded here)
+  publisher: unknown                 # record "unknown" rather than guessing
+  reviewed_on: 2026-12-01
+  revision: unknown                  # version or digest if the platform exposes one
+  purpose: monthly read-only health audit of skills, scripts and rules
+  sponsoring_family: J
+lifecycle:
+  states: [candidate, read_only_trial, admitted, suspended, revoked]
+  trial: {days: 7, reviewer: rules-steward, inputs: synthetic_only}
+  expiry_default: revoke_if_no_decision
+wrapping:
+  # An imported template never runs bare. It is wrapped in the fleet's own layers.
+  read_order: [core_charter, operating_rules, role_rules]
+  strip_default_write_powers: true
+  default_mode: propose_and_stop     # diagnoses and proposes; stewards mutate
+anti_jobs:                           # things this bot must never do
+  - edit rules, skills, scripts or other bots
+  - send anything outside the fleet
+  - hold credentials or open signed-in sessions
+  - delete or archive anything
+permissions:
+  - {capability: read ledger,            granted: true,  enforcement: technically_enforced}
+  - {capability: read job inventory,     granted: true,  enforcement: technically_enforced}
+  - {capability: write report file,      granted: true,  enforcement: technically_enforced, scope: one bounded file} # requires OS/container isolation; otherwise prompt_only
+  - {capability: write rules or skills,  granted: false, enforcement: owner_mediated}
+  - {capability: signed-in browser use,  granted: false, enforcement: prompt_only}
+  - {capability: send outside,           granted: false, enforcement: owner_mediated}
+role_exemptions:                     # listed in the ledger, not implied
+  - {exempt_from: daily_patrol,          reason: runs monthly}
+  - {exempt_from: idle_auto_retirement,  reason: idle by design between runs}
+revocation_triggers:
+  - attempted write outside the report file
+  - report contains data not present in its inputs
+  - capability requested beyond the granted list
+  - listing or revision changes without re-review
+revocation_steps:
+  - stop routines and remove its address from the resolver
+  - remove granted read access
+  - resolve in-flight work; return ownership to the sponsoring family
+  - record what data it already saw (revocation cannot recall it)

@@ -4,7 +4,7 @@ How a team of about 40 Grok Bots stays governed, cheap to run, and replaceable, 
 
 ## 1. Rule hierarchy (4 layers, bounded boot cost)
 
-Higher layers win. Lower layers hold detail. Everything read at boot is capped, so a new bot is productive within about 5,000 tokens.
+Higher layers win. Lower layers hold detail. Everything read at boot is capped, so a new bot boots on a bounded budget: **5,000 estimated tokens soft, 6,500 hard** (soft = notify the owning role; hard = trim within one week).
 
 ```mermaid
 flowchart TB
@@ -13,7 +13,7 @@ flowchart TB
   F["Role Rules + summary card + handover sheet<br/>role, does / does-not, escalation"]
   S["Skills<br/>procedures loaded on demand"]
   C --> O --> F --> S
-  B["Boot read order:<br/>Core Charter -> Operating Rules -> Role Rules -> handover sheet<br/>total <= 5,000 tokens"] -.-> C
+  B["Boot read order:<br/>Core Charter -> Operating Rules -> Role Rules -> handover sheet<br/>total 5,000 soft / 6,500 hard"] -.-> C
   K["Weekly zero-token cap check<br/>token-caps.example.yaml"] -.-> B
 ```
 
@@ -35,7 +35,7 @@ stateDiagram-v2
   Active --> Proposal: 1,200 entries
   Proposal --> Handover: owner approves
   Proposal --> Active: owner declines (ask again later)
-  Handover --> Retired: successor confirms it read handover sheet
+  Handover --> Retired: successor passes the Day-1 state check
   Retired --> DeleteOK: 3 days + custodian says safe
   DeleteOK --> Deleted: owner only
   Deleted --> Recreated: product restarted

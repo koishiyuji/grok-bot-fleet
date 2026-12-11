@@ -1,0 +1,64 @@
+# Multi-layer metabolism budget (synthetic example values; units stated per line).
+# Machine-readable on purpose: a zero-model-call checker reads this file weekly and reports breaches.
+schema: metabolism-budget/v1
+purpose: >
+  Keep output-facing roles (operations, research, publishing) at full performance over months,
+  while the maintenance work that makes that possible stays inside a bounded budget.
+
+maintenance_share:                      # the one fleet-level health number
+  definition: maintenance_turns / in_scope_turns
+  numerator:   conversation turns spent on lifecycle, infrastructure, cleanup or rules upkeep
+  denominator: all conversation turns of the named cohort during the week (named by its Monday date)
+  target_soft: 0.20                     # review when exceeded for 2 consecutive weeks
+  caveat: turn share is a proxy for effort, not a measure of value; pair it with Day-1 pass rate
+  publish: [numerator, denominator, cohort, week, unclassified_turns, coverage]
+
+layers:
+  bot:
+    unit: chat-log entries
+    trigger_reread:   [400, 800]
+    trigger_warn:     1000
+    trigger_proposal: 1200              # owner decides; never automatic
+    boot_budget:      {soft: 5000, hard: 6500, unit: estimated_tokens}
+    handover_sheet:   {soft: 600,  hard: 900,  unit: estimated_tokens}
+    action: successor created, graded by the Day-1 state check, predecessor retired after cool-down
+    cooldown_days: 3
+    audit_artifact: ledger row + Day-1 check result
+    mutated_by: lifecycle-steward
+  skill:
+    unit: skill files
+    count:            {soft: 60,  hard: 80}
+    description_chars: {soft: 200, hard: 250}
+    trigger: weekly lint; a skill unused for 90 days or overlapping another by more than half its steps
+    action: merge or archive; keep one canonical skill per job; fixed repeats are moved to scripts
+    audit_artifact: lint report + merge note
+    mutated_by: rules-steward
+  script:
+    unit: scheduled jobs
+    required_properties: [measure_only, idempotent, timeout, keep_days]
+    trigger: weekly; a job with no consumer of its output for 4 weeks, or a failing job for 3 days
+    action: retire the job, or fix and re-register; output files expire after keep_days
+    audit_artifact: job inventory + last-run table
+    mutated_by: scheduler-steward
+  rule:
+    unit: articles and role-rule files
+    operating_rules:  {soft: 1200, hard: 1600, unit: estimated_tokens}
+    role_rules:       {soft: 1500, hard: 2000, unit: estimated_tokens}
+    summary_card:     {soft: 1000, hard: 1300, unit: estimated_tokens}
+    trigger: weekly cap check; any one-line lesson repeated by 3 or more agents
+    action: distill lessons into one article or one skill step; move history to a wiki; never renumber
+    audit_artifact: cap report + amendment note
+    mutated_by: rules-steward
+
+lessons_loop:
+  capture: one line per lesson, written by the agent that learned it
+  distill_after: 3                      # same lesson seen 3 times -> promote to a rule or skill step
+  promote_to: [rule, skill, script]     # choose script if the work is a fixed repeat
+  retire_lesson: when the rule or skill that absorbed it is merged
+
+health_dock:
+  cadence: monthly
+  mode: read_only                       # reports only; stewards mutate
+  exempt_from: [daily_patrol, idle_auto_retirement]
+  inputs: [ledger, job_inventory, caps_report, lint_report]
+  output: one bounded report file, read by one LLM call

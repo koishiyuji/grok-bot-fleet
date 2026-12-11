@@ -1,5 +1,5 @@
 # Summary card: research role (generated, do not edit)
-<!-- generated from CORE-CHARTER + OPERATING-RULES + role RULES; token budget <= 1,000 -->
+<!-- generated from CORE-CHARTER + OPERATING-RULES + role RULES; budget: 1,000 estimated tokens soft / 1,300 hard -->
 > Read before work. Open the full text only when touching rules.
 ## Core Charter
 - Re-read at 400 / 800 log entries and rewrite `HANDOVER.md`. Handover proposal at 1,200.

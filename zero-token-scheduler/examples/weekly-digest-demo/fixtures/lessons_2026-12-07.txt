@@ -1,0 +1,3 @@
+2026-12-08 research: closed items in the handover sheet need a date, or the successor repeats them.
+2026-12-09 operations: a retry loop hid a failing job for 2 days; use a blocker flag after 3 retries.
+2026-12-10 steward: three agents hit the same missing-date gap; promote to the handover template.

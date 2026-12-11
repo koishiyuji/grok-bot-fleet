@@ -1,0 +1,35 @@
+# Generated ledger (read-only for agents; only the registry steward's script writes it).
+# Synthetic example: roles and dates are fictional.
+schema: fleet-ledger/v1
+rules:
+  - id: one_head_per_family       # at most one agent per family may hold the role address
+  - id: generation_monotonic      # a generation number is never reused or decreased
+  - id: switch_requires_pass      # routing moves to a successor only after day1 status is pass
+  - id: delete_requires_owner     # state "deleted" is reachable only by the owner after cooldown
+families:
+  - family: X                     # stable logical role address; bots address the family, not the generation
+    role: research
+    head_generation: 7            # resolved at send time by the zero-model-call resolver
+    exemptions: []
+    agents:
+      - generation: 6
+        state: retired
+        retired_at: 2026-12-05
+        delete_not_before: 2026-12-08
+        archive_ref: archive/research/gen6
+        successor: 7
+      - generation: 7
+        state: active
+        created_at: 2026-12-05
+        predecessor: 6
+        day1: {status: pass, check: DAY1-CHECK.example.yaml, attempts: 2}
+        log_entries: 311
+  - family: J
+    role: health-dock             # monthly read-only auditor
+    head_generation: 1
+    exemptions: [daily_patrol, idle_auto_retirement]
+    agents:
+      - generation: 1
+        state: active
+        created_at: 2026-11-20
+        last_run: 2026-12-01

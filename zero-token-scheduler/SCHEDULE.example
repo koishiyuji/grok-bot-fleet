@@ -7,3 +7,6 @@ token-cap-check  Mon  07:00  JOB-CAPS       # boot-reading caps; alert only on b
 roster-build     *    07:05  JOB-ROSTER     # regenerates the read-only roster
 stall-flag-scan  *    07:10  JOB-BLOCKERS   # reads blocker-flag lines, writes the morning list
 skill-lint       Sun  21:00  JOB-LINT
+weekly-digest    Thu  20:50  JOB-DIGEST    # zero model calls during collection; writes one bounded digest file
+maintenance-share Mon 07:20  JOB-SHARE     # weekly maintenance share (see metabolism/)
+health-dock-scan Sun  22:00  JOB-DOCK      # read-only audit of skills, scripts, rules; reports only
