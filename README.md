@@ -32,7 +32,7 @@ flowchart LR
 ```
 
 ## Multi-layer metabolism
-Not only agents wear out: skills multiply, scripts outlive their readers, rules accrete exceptions. Each layer has its own cap, trigger, action and audit artifact ([details and YAML budget](metabolism/MULTI-LAYER-METABOLISM.md)).
+Not only agents wear out: skills multiply, scripts outlive their readers, rules accrete exceptions. Each layer has its own cap, trigger, action and audit artifact ([details and YAML budget](metabolism/MULTI-LAYER-METABOLISM.md)). Routing rule for the Skill and Script layers: [skill or script?](metabolism/SKILL-VS-SCRIPT.md). Who runs the layers and checks the checkers: [foundation team](governance/FOUNDATION-TEAM.md).
 
 | Layer | Trigger | Cap | Action | Audit artifact |
 |---|---|---|---|---|
@@ -54,6 +54,7 @@ Each claim is labelled by what backs it today.
 | Digest collection with zero model calls | Runnable offline example; two runs byte-identical | [case](zero-token-scheduler/CASE-weekly-digest.md) |
 | Release scanner | Executable script; exit 0 only when clean | [scanner](scripts/check-redaction.sh) |
 | Weekly maintenance share | Definition and synthetic computation; multi-week production series not yet published | [metabolism](metabolism/MULTI-LAYER-METABOLISM.md) |
+| Skill-versus-script routing and foundation roles | Written rule and role table; scripts and counters run in the author's deployment, role boundaries are policy with enforcement labelled per row; no measured effect published | [skill or script](metabolism/SKILL-VS-SCRIPT.md), [foundation team](governance/FOUNDATION-TEAM.md) |
 | External bot admission | Contract and synthetic worked example; no real marketplace trial published | [external bots](external-bots/EXTERNAL-BOT-ONBOARDING.md) |
 | Daily production use | Operator report; not independently verifiable from this repository | below |
 
@@ -145,6 +146,9 @@ More detail and four further diagrams: [ARCHITECTURE.md](ARCHITECTURE.md).
 | [handover/lifecycle.md](handover/lifecycle.md) | Created > active > re-read > handover > Day-1 check > retire > delete > re-creation |
 | [metabolism/MULTI-LAYER-METABOLISM.md](metabolism/MULTI-LAYER-METABOLISM.md) | Why skills, scripts and rules need their own upkeep; matrix, lessons loop, health dock |
 | [metabolism/metabolism-budget.example.yaml](metabolism/metabolism-budget.example.yaml) | Machine-readable caps, triggers and actions per layer |
+| [metabolism/SKILL-VS-SCRIPT.md](metabolism/SKILL-VS-SCRIPT.md) | One yardstick for skill, script or hybrid; routing tree; task lifecycle; anti-patterns |
+| [metabolism/skill-vs-script.example.yaml](metabolism/skill-vs-script.example.yaml) | The same routing rule as data |
+| [governance/FOUNDATION-TEAM.md](governance/FOUNDATION-TEAM.md) | Foundation roles, boundaries, closed loop, and how the roles check each other |
 | [handover/NAMING-AND-LEDGER.md](handover/NAMING-AND-LEDGER.md) | Family letter = stable role address; generation number = instance; invariants and states |
 | [handover/ledger.example.yaml](handover/ledger.example.yaml) | Fictional ledger with schema and invariants |
 | [handover/HANDOVER-WORKED-TRACE.md](handover/HANDOVER-WORKED-TRACE.md) | One synthetic handover with a failed check and a retry |

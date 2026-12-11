@@ -1,0 +1,47 @@
+# Skill-vs-script routing rule (synthetic example values; thresholds are local operating values).
+# Machine-readable on purpose: a router agent, a linter, or a human reads the same table.
+schema: skill-vs-script/v1
+yardstick: "Judgement needed -> skill. Same steps, same result, 3 times -> script. Both -> hybrid."
+
+thresholds:
+  identical_repeats_to_script: 3        # runs with the same steps and the same result
+  side_by_side_trial_days_min: 3        # observe-only run next to the original routine
+  unread_weeks_retire_script: 4
+  script_failing_retire_days: 3
+  waiver_max_days: 90
+
+kinds:
+  script:
+    model_calls_during_run: 0
+    requires: [owner_role, idempotent, timeout, retention, dry_run_if_side_effects, next_review]
+    failure_report: unverified          # a failed measurement never reports success
+    mutated_by: [script-steward, lifecycle-steward]   # builder / scheduler registry
+  skill:
+    model_calls_during_run: per_read
+    requires: [one_job, description_cap, lint_pass, ledger_row]
+    mutated_by: [rules-steward]
+  hybrid:
+    shape: "skill step 'run script S, then judge its output'"
+    model_calls_during_run: on_anomaly_only
+
+decision_order:                          # evaluated top to bottom, first match wins
+  - {when: "task will not recur",                         route: adhoc,  build: nothing}
+  - {when: "all steps fixed if/then, no side effects",   route: script}
+  - {when: "all steps fixed if/then, has side effects",  route: script, gates: [dry_run, script-steward_review, approval_gate]}
+  - {when: "fixed measurable part + judgement part",     route: hybrid}
+  - {when: "judgement only, fewer than 3 stable runs",   route: skill,  recheck: "when steps stabilise"}
+  - {when: "judgement only, 3+ identical runs",          route: hybrid, note: "move the fixed part into a script"}
+
+never_script:
+  - wording, prioritisation or choice each time
+  - messages to the owner or to other agents
+  - deletion, spending or outward send without dry-run and approval gate
+  - thresholds nobody has measured yet (collect data as a skill first)
+
+never_leave_as_skill:
+  - daily counts, cap checks, inventories, copies
+  - polling an operating agent to ask if it is fine
+  - restating steps a script already performs
+
+tie_break: lifecycle-steward               # owns the scheduler registry and the script-first rule
+lifecycle: [adhoc_prompt, lesson, skill, script_candidate, built_and_checked, side_by_side_trial, registered_job, retired]

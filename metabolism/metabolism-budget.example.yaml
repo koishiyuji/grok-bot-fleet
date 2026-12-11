@@ -39,7 +39,7 @@ layers:
     trigger: weekly; a job with no consumer of its output for 4 weeks, or a failing job for 3 days
     action: retire the job, or fix and re-register; output files expire after keep_days
     audit_artifact: job inventory + last-run table
-    mutated_by: scheduler-steward
+    mutated_by: [script-steward, lifecycle-steward]   # builder / scheduler registry; see governance/FOUNDATION-TEAM.md
   rule:
     unit: articles and role-rule files
     operating_rules:  {soft: 1200, hard: 1600, unit: estimated_tokens}

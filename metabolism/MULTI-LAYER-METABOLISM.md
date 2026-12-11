@@ -40,7 +40,7 @@ See [lifecycle](../handover/lifecycle.md), [worked trace](../handover/HANDOVER-W
 
 ### Skills
 - **One skill, one job.** A weekly lint checks description length and count against the caps, and flags overlaps.
-- **Script or skill?** If the work is a fixed repeat (measure, count, check), it is a script (zero model calls). A skill is for procedures that need judgement.
+- **Script or skill?** Use the one yardstick in [SKILL-VS-SCRIPT.md](SKILL-VS-SCRIPT.md): judgement needed is a skill; the same steps with the same result 3 times is a script; a fixed measurement feeding a rare decision is a hybrid.
 - **Archive, do not delete silently.** Merged skills leave a one-line "replaced by" pointer.
 
 ### Scripts
@@ -50,6 +50,9 @@ See [lifecycle](../handover/lifecycle.md), [worked trace](../handover/HANDOVER-W
 ### Rules
 - Always-read files are capped (see [token caps](../governance/token-caps.example.yaml)). Overflow goes to a wiki.
 - **Lessons loop:** an agent records a one-line lesson. When the same lesson appears three times it is promoted into a rule, a skill step, or a script (script if it is a fixed repeat). Once absorbed, the original lesson line is retired.
+
+## Who runs this
+The layers are kept by a small set of foundation roles with one writer per artifact and no self-approval; see the [foundation team](../governance/FOUNDATION-TEAM.md) for roles, boundaries and the closed loop.
 
 ## Read-only health dock
 A monthly auditor reads the ledger, job inventory, cap report and lint report and writes one bounded report. It **proposes and stops**: it has no write access to rules, skills, scripts or bots. Stewards mutate, the owner approves anything irreversible. Because it runs monthly and is idle between runs, it is exempt from daily patrols and from idle auto-retirement (otherwise the lifecycle collector would retire it). The exemption is listed in the ledger, not implied. See [external bot onboarding](../external-bots/EXTERNAL-BOT-ONBOARDING.md) for how a specialist diagnostic bot is admitted into this role.
