@@ -1,0 +1,9 @@
+# Fictional example. Format: <job-name> <day-of-week|*> <HH:MM> <JOB_ID>
+# Jobs only measure and write reports/<date>/<ID>.md. None of them wakes an LLM.
+mem-check        *    06:30  JOB-MEM
+disk-check       *    06:35  JOB-DISK
+log-entry-count  *    06:40  JOB-LOGCOUNT   # counts chat-log entries per bot -> 400/800/1200 signals
+token-cap-check  Mon  07:00  JOB-CAPS       # boot-reading caps; alert only on breach
+roster-build     *    07:05  JOB-ROSTER     # regenerates the read-only roster
+stall-flag-scan  *    07:10  JOB-BLOCKERS   # reads blocker-flag lines, writes the morning list
+skill-lint       Sun  21:00  JOB-LINT

@@ -1,0 +1,4 @@
+date	from	to	kind	text	read_by
+2026-01-05	lifecycle-steward	research	handover-done	Research role: head handover finished; successor has read handover sheet	
+2026-01-05	custodian	registry-steward	ok-to-delete	Retired bot (role Y): archive verified, safe to delete after 3 days	registry-steward
+2026-01-06	rules-steward	all	rules-fix	Operating Rules wording clarified (no behaviour change)	

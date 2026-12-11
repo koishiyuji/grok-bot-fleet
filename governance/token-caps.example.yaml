@@ -1,0 +1,15 @@
+# Boot-reading caps. Units are tokens unless noted.
+# Estimate: Japanese characters / 2 + other characters / 4.
+# soft = notify the owning role; hard = must trim within 1 week.
+caps:
+  total_boot:       {soft: 5000, hard: 6500, owner: rules-steward}  # per agent boot: profile + core charter + operating rules + role rules + handover sheet + summary card
+  core_charter:     {soft: 600,  hard: 800,  owner: rules-steward}
+  operating_rules:  {soft: 1200, hard: 1600, owner: rules-steward}
+  summary_card:     {soft: 1000, hard: 1300, owner: rules-steward}      # per role
+  role_rules:       {soft: 1500, hard: 2000, owner: rules-steward}      # per role
+  handover_sheet:   {soft: 600,  hard: 900,  owner: lifecycle-steward}  # per role
+  profile_desc:     {soft: 500,  hard: 800,  owner: registry-steward}   # per agent
+  skill_desc_chars: {soft: 200,  hard: 250,  owner: rules-steward}      # characters, per skill description
+  skill_count:      {soft: 60,   hard: 80,   owner: rules-steward}      # soft = review
+check:
+  schedule: weekly            # zero-token script; alerts the area owner only on breach
