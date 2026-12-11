@@ -68,6 +68,23 @@ Not only agents wear out: skills multiply, scripts outlive their readers, rules 
 
 **Fleet health number:** weekly maintenance share = maintenance activity / all in-scope activity for a named cohort and week (denominator published with it). Measured so far: one recorded production week, see the [snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot).
 
+## Research context: Agent Lifespan Engineering
+Published research already shows that long-lived agents lose reliability. This repository does not try to prove that again. It documents how one real fleet of 43 Grok Bots (2026-12-11) handles those failure modes day to day.
+
+- [Your Agents Are Aging Too: Agent Lifespan Engineering for Deployed Systems](https://arxiv.org/abs/2605.26302) ([project](https://agingbench.github.io/), [code](https://github.com/VITA-Group/AgingBench)) names four mechanisms: **compression**, **interference**, **revision** and **maintenance** aging. Over 400 runs spanning 50 to 200 sessions (6 scenarios, 10 memory systems, 6 models), it finds that a well-formed reply can hide a value the memory no longer supplies, and that derived state collapses as updates accumulate.
+- [LLMs Get Lost in Multi-Turn Conversation](https://arxiv.org/abs/2505.06120): about 39% average performance drop in multi-turn conversations compared with single-turn instructions.
+- [Chroma, Context Rot](https://www.trychroma.com/research/context-rot): performance degrades as input context grows longer.
+- [Grok Bot context window research](https://github.com/matteoantoci/firstmate/blob/master/research/grok-bot-context-window.md): a technical investigation of how long-running Grok Bot sessions summarize history and can lose details silently unless key decisions are written to files.
+
+| AgingBench mechanism | Operational response in this fleet |
+|---|---|
+| **Compression**: writing and rewriting drops future-relevant details | Key decisions go to files as they happen; only the one-sheet handover crosses a generation |
+| **Interference**: accumulated similar memories crowd out the target fact | Skill, script and rule caps; merge, archive, retire; one canonical skill per job |
+| **Revision**: changed or derived state is not updated correctly | Canonical rule files, plus scheduled re-reads and a rewritten handover sheet at 400 / 800 entries |
+| **Maintenance**: lifecycle events trigger regressions | Graded Day-1 state check before the role moves; separated foundation roles; monthly read-only audit |
+
+**Evidence boundary:** the sources establish that agents degrade with longer context, longer conversations and accumulated memory. This fleet documents its operating practices and the counts in the [production snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot). It has **not yet measured its own quantitative aging curve**, and it does not claim that its thresholds (400 / 800 / 1,200 entries) are optimal. Mapping by layer: [multi-layer metabolism](metabolism/MULTI-LAYER-METABOLISM.md).
+
 ## Evidence status
 Each claim is labelled by what backs it today.
 

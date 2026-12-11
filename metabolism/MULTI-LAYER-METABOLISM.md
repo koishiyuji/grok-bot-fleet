@@ -89,6 +89,18 @@ See [lifecycle](../handover/lifecycle.md), [worked trace](../handover/HANDOVER-W
 - Always-read files are capped (see [token caps](../governance/token-caps.example.yaml)). Overflow goes to a wiki.
 - **Lessons loop:** an agent records a one-line lesson. When the same lesson appears three times it is promoted into a rule, a skill step, or a script (script if it is a fixed repeat). Once absorbed, the original lesson line is retired.
 
+## Relation to Agent Lifespan Engineering
+[AgingBench](https://arxiv.org/abs/2605.26302) names four ways deployed agents age. The layers above were designed from operating experience, not from this paper; the table only shows where each mechanism is addressed here. The mapping is a design correspondence, not a measured result.
+
+| Aging mechanism (AgingBench) | Where this metabolism addresses it |
+|---|---|
+| **Compression aging** | Bot layer: decisions are kept in files, and the one-sheet handover is all that crosses a generation ([lifecycle](../handover/lifecycle.md)) |
+| **Interference aging** | Skill and script layers: caps, merge, archive and retirement keep similar items from piling up |
+| **Revision aging** | Rule layer: capped canonical rule files, re-reads at 400 / 800 entries, lessons distilled into one article |
+| **Maintenance aging** | Day-1 state check before a successor takes the role; separated foundation roles and the read-only health dock review changes |
+
+See also the research context section in the [README](../README.md).
+
 ## Who runs this
 The layers are kept by a small set of foundation roles with one writer per artifact and no self-approval; see the [foundation team](../governance/FOUNDATION-TEAM.md) for roles, boundaries and the closed loop.
 
