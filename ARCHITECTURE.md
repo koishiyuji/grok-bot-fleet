@@ -89,7 +89,7 @@ flowchart TD
 
 ## 5. Devices (planners and workers)
 
-Agents plan and keep records in a small shared cloud workspace; heavy work goes to coding agents and always-on assistants on desktop computers, reached through documented, idempotent wrappers and one-at-a-time queues. An experiment running **one Windows PC with two Grok Bot accounts** is in progress (not yet a finished feature). See [devices/multi-account-pc.md](devices/multi-account-pc.md).
+Agents plan and keep records in a small shared cloud workspace; heavy work goes to coding agents and always-on assistants on desktop computers, reached through documented, idempotent wrappers and one-at-a-time queues. See [devices/worker-machines.md](devices/worker-machines.md).
 
 ## 6. Releasing safely
 

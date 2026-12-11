@@ -1,13 +1,38 @@
 # Grok Bot Fleet
 
-**An operating model for long-lived business roles on Grok Bot: how one non-engineer operator keeps about 40 Grok Bots productive across generations.**
+**An operating model for long-lived business roles on Grok Bot: how one non-engineer operator keeps about 40 Grok Bots (43 on 2026-12-11) productive across generations.**
 
 Each agent (one Grok Bot) has a role, a bounded memory, a short life, and a clear boundary on what it may do alone. The operator reads short reports in Japanese and taps one-click decision cards; the bots do the rest. This repository is a **sanitized, generic template** of how that system is organized: rules, lifecycle, token-saving scripts, and guardrails. It contains no real people, customers, hosts, or credentials.
 
 > Built and operated with Grok Bot. Documents are in short English Markdown on purpose (token-light); only the owner-facing layer is Japanese.
 
 ## Purpose: organs serve the limbs
-The fleet is shaped like a body. The **organs** are the foundation: rules, lifecycle, scheduled checks, cleanup, metabolism. The **limbs and senses** are the output-facing Grok Bots that do real operations, research and publishing. The organs exist for one reason: to keep the limbs and senses performing at their best over months and years, inside a **bounded maintenance budget** (weekly maintenance share, target at most 20 percent). Foundation work that does not serve that goal gets trimmed.
+Think of the fleet as a body. The **organs** are the foundation: rules, lifecycle, scheduled checks, cleanup. The **limbs and senses** are the output-facing Grok Bots that do real operations, research, development and publishing. Organs exist for one reason: to keep the limbs and senses performing at their best for months and years, at a small and measured upkeep cost. Foundation work that does not serve that goal gets trimmed.
+
+## Is about 40 bots just bureaucracy?
+Measured on the operator's real fleet on 2026-12-11 (counts only, no names; method in the [production snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot)):
+
+| Group | Agents | Share |
+|---|---|---|
+| **Output-facing roles** (operations 7, research 9, development 6) | 22 | 51% |
+| **Foundation roles** (lifecycle, ledger, rules, scheduler, security, health) | 14 | 33% |
+| Other (1 general assistant, 1 app-maintenance role, 5 pilot-team roles) | 7 | 16% |
+| **Total active** | **43** | |
+
+Honest reading: about one foundation role for every 1.6 output roles is **not small**. The fleet grew organically, and a new fleet should not copy that ratio. It is also why upkeep is pushed into scripts: **53 of 54 distinct scheduled jobs run with zero model calls**, and the foundation team page lists which roles can be merged at small scale.
+
+## Starting small: compact core (5 to 10 bots)
+A fleet of 5 to 10 bots needs only four things. Everything else in this repository is what you add when scale demands it.
+
+| # | Piece | Minimum form |
+|---|---|---|
+| 1 | **Output roles** | 4 to 8 bots, each with a one-line role and a does / does-not list ([role rules](governance/roles/ROLE-RULES.example.md)) |
+| 2 | **One handover sheet** | A single file per role; a successor reads only that ([template](handover/HANDOVER.example.md)) |
+| 3 | **One zero-model cron check** | A script that counts chat-log entries and tells a bot to re-read its rules or propose a handover ([lifecycle](handover/lifecycle.md)) |
+| 4 | **Four-action owner gate** | Delete, send outside, pay, irreversible: only these need the owner ([guardrails](security/guardrails.md)) |
+| + | **One steward (1 to 2 bots)** | A single foundation role that owns the ledger, the scheduler and the caps, instead of six separate roles ([starting small](governance/FOUNDATION-TEAM.md#starting-small-compact-core)) |
+
+Add a separate registry steward, script steward or read-only health dock only when a concrete pain appears (name collisions, scripts nobody owns, rule files growing past their caps). Those triggers are suggestions, not measured thresholds.
 
 ## The loop at a glance
 ```mermaid
@@ -15,7 +40,7 @@ flowchart LR
   subgraph LIMBS["Output-facing roles"]
     ROLE["Business role<br/>operations, research, publishing"]
   end
-  subgraph ORGANS["Foundation (bounded maintenance budget)"]
+  subgraph ORGANS["Foundation (small, measured upkeep)"]
     CNT["Counter scripts<br/>zero model calls"] -->|400 / 800 / 1,000 / 1,200 entries| PROP["Handover proposal"]
     PROP -->|owner approves| SUCC["Successor boots<br/>5,000 soft / 6,500 hard"]
     SUCC --> DAY1{"Day-1 state check"}
@@ -41,7 +66,7 @@ Not only agents wear out: skills multiply, scripts outlive their readers, rules 
 | **Script** | Weekly; no reader for 4 weeks; failing 3 days | Measure-only, idempotent, timeout, retention | Retire or fix; outputs expire | Job inventory |
 | **Rule** | Weekly cap check; a lesson repeated 3 times | Operating rules 1,200 / 1,600; role rules 1,500 / 2,000; card 1,000 / 1,300 | Distill into one article or skill step; history to a wiki | Cap report |
 
-**Fleet health number:** weekly maintenance share = maintenance turns / all in-scope turns for a named cohort and week (denominator published with it).
+**Fleet health number:** weekly maintenance share = maintenance activity / all in-scope activity for a named cohort and week (denominator published with it). Measured so far: one recorded production week, see the [snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot).
 
 ## Evidence status
 Each claim is labelled by what backs it today.
@@ -53,10 +78,11 @@ Each claim is labelled by what backs it today.
 | Day-1 state check with failed and passing attempts | Synthetic worked trace and check definition; real pass rates not yet published | [trace](handover/HANDOVER-WORKED-TRACE.md), [check](handover/DAY1-CHECK.example.yaml) |
 | Digest collection with zero model calls | Runnable offline example; two runs byte-identical | [case](zero-token-scheduler/CASE-weekly-digest.md) |
 | Release scanner | Executable script; exit 0 only when clean | [scanner](scripts/check-redaction.sh) |
-| Weekly maintenance share | Definition and synthetic computation; multi-week production series not yet published | [metabolism](metabolism/MULTI-LAYER-METABOLISM.md) |
+| Weekly maintenance share | **One real recorded week** (log-entry growth, week of 11/29: lifecycle 7%, other foundation 34%, output-facing 59%); a scheduled weekly job now appends the series; multi-week series not yet published; token share not measured | [snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot) |
+| Fleet composition, handovers, scheduled jobs, skill count | **Measured 2026-12-11** from the operator's deployment (counts only); method and gaps listed | [snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot) |
 | Skill-versus-script routing and foundation roles | Written rule and role table; scripts and counters run in the author's deployment, role boundaries are policy with enforcement labelled per row; no measured effect published | [skill or script](metabolism/SKILL-VS-SCRIPT.md), [foundation team](governance/FOUNDATION-TEAM.md) |
 | External bot admission | Contract and synthetic worked example; no real marketplace trial published | [external bots](external-bots/EXTERNAL-BOT-ONBOARDING.md) |
-| Daily production use | Operator report; not independently verifiable from this repository | below |
+| Daily production use | Operator report plus the counts above; not independently verifiable from this repository | [snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot) |
 
 Enforcement labels used across the documents: `technically_enforced` (a script or permission prevents it), `owner_mediated` (a person must approve), `prompt_only` (an instruction the bot is trusted to follow).
 
@@ -64,9 +90,9 @@ Enforcement labels used across the documents: `technically_enforced` (a script o
 - Not an official xAI or Grok product, and not affiliated with or endorsed by xAI.
 - Not a framework to install: it is a set of rules, schemas and small scripts, with synthetic examples.
 - Not a claim of autonomy: bots propose; stewards mutate; the owner approves anything irreversible.
-- Not production data: counts and dates in examples are fictional.
+- Not a data dump: counts in example files are fictional; the only real numbers are in the labelled [production snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot).
 
-**Units.** An *entry* is one message in an agent's chat log (counted by a script). A *turn* is one user-or-agent message exchange used for the maintenance share. Token figures are estimates (Japanese characters / 2 + other characters / 4), not provider counts.
+**Units.** An *entry* is one message in an agent's chat log (counted by a script). A *turn* is one user-or-agent message exchange. The production maintenance share is measured on entry growth (a proxy for turns). Token figures are estimates (Japanese characters / 2 + other characters / 4), not provider counts.
 
 **Re-check the executable parts:** `make verify` runs the release scanner and the offline digest demo.
 
@@ -94,7 +120,6 @@ Long chats make agents forget and burn tokens, and more agents means nobody know
 | 6 | **Vault vs password-manager split** | Account logins in a vault; banks and cards in a password manager; every login audit-logged; **zero usage-billed API keys**. |
 | 7 | **Owner interface** | Short Japanese reports ending in a decision line, plus one-click decision cards ([status-report](skills/status-report/SKILL.md), [decision-card](skills/decision-card/SKILL.md)). |
 | 8 | **Stop flags** | `blocker-flag`: one line when a bot stops; a zero-token watcher routes it ([blocker-flag](skills/blocker-flag/SKILL.md)). |
-| 9 | **Multi-account dedicated PC (ongoing experiment)** | Testing whether **one Windows PC can run two Grok Bot accounts at once**, with isolated profiles. Started 2026-12-11; **no results claimed yet** ([devices](devices/multi-account-pc.md)). |
 
 ## Architecture diagram
 ```mermaid
@@ -115,7 +140,7 @@ flowchart TB
     WF[blocker-flag watcher]
   end
   subgraph WORKERS["Worker machines: desktops and companion agents"]
-    PCwin[Windows PC<br/>2-account experiment in progress]
+    PCwin[Windows PC<br/>worker]
     PCmac[Mac / coding agents]
   end
   SEC{{"Approval gate<br/>delete / send / pay / irreversible"}}
@@ -170,13 +195,12 @@ More detail and four further diagrams: [ARCHITECTURE.md](ARCHITECTURE.md).
 | [zero-token-scheduler/SCHEDULE.example](zero-token-scheduler/SCHEDULE.example) | Fictional job schedule |
 | [notice-board/README.md](notice-board/README.md) | Notice-board format |
 | [notice-board/notices.example.tsv](notice-board/notices.example.tsv) | Fictional notice rows |
-| [devices/multi-account-pc.md](devices/multi-account-pc.md) | Device principles + the ongoing 2-account Windows PC experiment |
+| [devices/worker-machines.md](devices/worker-machines.md) | Device principles: planners vs workers, queues, least surprise |
 | [security/guardrails.md](security/guardrails.md) | Approval gate, credential split, audit log, zero API keys, release review |
 | [scripts/check-redaction.sh](scripts/check-redaction.sh) | Pre-release leak scanner (exit 0 only when clean) |
 
 ## Status and honesty notes
 - The governance, lifecycle, and `zero-token-scheduler` ideas are in daily production use in the author's private deployment; files here are **rewritten examples**, not exports.
-- The two-account Windows PC setup is an **active experiment**, not a finished feature.
 
 ## Before publishing a fork
 Run `bash scripts/check-redaction.sh` (must print `CLEAN`), then have a security review and an explicit owner OK. See [security/guardrails.md](security/guardrails.md).

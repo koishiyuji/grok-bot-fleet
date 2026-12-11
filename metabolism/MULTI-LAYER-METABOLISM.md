@@ -32,7 +32,45 @@ Values are the example values in [`metabolism-budget.example.yaml`](metabolism-b
 - **Denominator:** all conversation turns of that cohort in that week.
 - **Target:** at most 20 percent (soft; review after two consecutive weeks above it).
 - **Caveat:** turn share is a proxy for effort. Read it with the Day-1 pass rate; a quiet but less productive fleet must not look better by arithmetic alone. "Weekly turnover" is deliberately not used: it reads as the fraction of agents replaced, which is a different number (a count that may be published separately).
-- **Status:** the definition and the [offline demo](../zero-token-scheduler/examples/weekly-digest-demo/README.md) run on synthetic data. A multi-week series from production has not been published yet.
+- **Status:** the definition and the [offline demo](../zero-token-scheduler/examples/weekly-digest-demo/README.md) run on synthetic data. One **real** recorded week exists (below); the weekly series is now appended by a scheduled job and is not yet long enough to publish as a trend.
+
+## Production snapshot
+Measured on 2026-12-11 in the operator's deployment, counts only: no names, identifiers or business domains. Each row says how it was measured. Nothing here is estimated unless the row says so.
+
+| Measure | Value | How it was measured |
+|---|---|---|
+| Active agents | **43** | Daily counter script (one row per agent per morning), today's rows |
+| Output-facing roles | **22** (operations 7, research 9, development 6) | Role label in each agent's name |
+| Foundation roles | **14** | Role label in each agent's name |
+| Other | **7** (1 general assistant, 1 app-maintenance role, 5 pilot-team roles) | Same |
+| Agents mid-handover / marked retired | **2** / **0** | Name markers; retired agents are deleted after the 3-day cool-down, so 0 is the normal state |
+| Role families in the ledger | **46** (41 active, 5 retired) | Generated ledger file |
+| Agents with a numbered address | **37** of 43 | Address = family letters + generation number |
+| Of those, generation 2 or higher | **24** of 37 (highest generation: 8) | Parsed from the address |
+| Completed handovers (implied) | **69** | Sum of generation numbers (106) minus the 37 first generations. *Inferred from the naming convention, not read from an event log* |
+| Scheduled jobs | **54 distinct jobs** in **913 daily slots** | Scheduler config parsed on 2026-12-11. 41 run daily, 13 weekly (10 Monday, 2 Sunday, 1 Thursday). Eight daily jobs repeat several times a day (every 5 minutes to every few hours), which is why slots exceed jobs |
+| Jobs with no model call | **53** of 54 | Script review. The other one is a weekly skill-health check whose scripted check is followed by one model-judgement step |
+| Scheduler runs on 2026-12-11 (to 20:21 JST) | **464** slots executed; **318** slots coalesced or missed after one scheduler gap earlier that day | Scheduler run ledger. The gap was handled by the catch-up policy, and is listed because it happened. Jobs always exit 0 by design and report their own status line instead (next row) |
+| Morning status reports on 2026-12-11 | **41**: 26 normal, 7 attention, 2 abnormal, 6 unverified | Status line of each job's report. The monitors raise problems; they are not all green |
+| Skills | **58** against 60 soft / 80 hard | Directory count of the skill folder |
+| Last weekly cap check (2026-12-07) | **9 hard** and **71 soft** breaches, 54 skills then | Cap-check script output. Hard breaches were rule files over their cap. Caps are policy with a weekly report, **not** a state the fleet always meets |
+
+### Weekly maintenance share: the one recorded week
+The weekly line is derived from the daily counter ledger: growth in each agent's chat-log entries over 7 days. The line below was written by an agent routine; a scheduled script that applies the same rule (agents missing at either end of the window, or reset by a handover, are skipped) was added on 2026-12-07.
+
+| Week starting | Entries added | Lifecycle upkeep | Other foundation | Output-facing |
+|---|---|---|---|---|
+| 11/29 | 12,566 | **7%** | **34%** | **59%** |
+
+Classes, by current role label: *lifecycle upkeep* = the lifecycle-support and patrol role families plus anything marked mid-handover or retired; *other foundation* = remaining foundation roles; *output-facing* = everything else. The 20 percent target and its alert apply to **lifecycle upkeep only**. Read plainly: upkeep for the agent lifecycle was small that week, but all foundation work together was about 41 percent of activity, which is more than the headline suggests and is the number to watch when you copy this design. **The next scheduled line is Sunday 2026-12-13**, and a multi-week series will be published here once it exists.
+
+### What is still not measured here
+- **Token share.** The share above counts chat-log entries. Tokens per class are not measured; any "under 10 percent of tokens" statement would be an operator estimate and is not made here.
+- **Day-1 pass rate.** Real pass or fail counts of the Day-1 check are not yet tallied.
+- **Handover count from events.** The 69 is inferred from addresses.
+- **Business outcome.** No claim about output quality or revenue.
+- **Cap compliance over time.** One weekly cap report is quoted; no trend.
+- **Independent verification.** All numbers are the operator's own measurements, reproducible only inside the private deployment.
 
 ## How each layer is kept lean
 ### Bots

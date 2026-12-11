@@ -67,6 +67,17 @@ Adjacent roles outside the loop (named so ownership is complete): a **placement 
 | **A failing check blocks until fixed or waived** | A waiver is time-boxed (at most 90 days), written with an expiry, and an expired waiver is flagged rather than silently kept |
 | **Silence is not success** | A job that could not measure reports `unverified`; a role that cannot verify says so instead of stating status |
 
+## Starting small: compact core
+Six roles is the shape at about 40 agents. On the operator's real fleet on 2026-12-11, 14 of 43 active agents were foundation roles against 22 output-facing ones ([snapshot](../metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot)). That ratio is a result of organic growth, not a target. A fleet of 5 to 10 bots does not need it:
+
+| Fleet size | Foundation | What it does |
+|---|---|---|
+| 5 to 10 bots | **1 steward** (0 to 1 extra) | Holds the ledger, runs the one zero-model cron check, owns the caps. Merges registry, lifecycle and rules duties. Writes the handover sheet template once |
+| About 10 to 20 | 2 to 3 roles | Split off a **script-steward** when scripts have no owner; split off a **security-steward** when anything sends outside or holds credentials |
+| About 20 and up | The full table above | Add the **read-only health dock** monthly; keep one writer per artifact |
+
+Always present, at any size: one handover sheet per role, one zero-model cron check, and the four-action owner approval gate (delete, send outside, pay, irreversible). The split points are suggestions; the author's fleet did not follow this sequence. When one steward holds several duties, the rule *the proposer does not self-approve* still holds: the owner approves, not the steward.
+
 ## Worked example: one repeated task through the loop (synthetic)
 1. An output role writes the same one-line lesson three times: "after step A, I manually copy file F to the next stage."
 2. The **rules-steward** applies the [skill-vs-script yardstick](../metabolism/SKILL-VS-SCRIPT.md): fixed steps, same result, so a script candidate with the three comparable runs attached.
