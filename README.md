@@ -15,6 +15,12 @@ The Bots prepare and carry out permitted work. The owner keeps four kinds of dec
 
 > Built and operated with Grok Bot by a non-engineer, using AI coding tools: he specified, ran and checked the scripts. The 77 unit tests prove the starter kit's logic, not the business thesis. Not an official xAI / SpaceXAI or Grok product.
 
+### 90-Second Visual Overview
+
+[![90-second visual overview of the Grok Bot Fleet: click to play the video](https://github.com/koishiyuji/grok-bot-fleet/releases/download/v0.2.0/grok-bot-fleet-90s-v2-thumbnail.png)](https://github.com/koishiyuji/grok-bot-fleet/releases/download/v0.2.0/grok-bot-fleet-90s-v2-github.mp4)
+
+▶ [Watch the 90-second overview video (MP4, 1080p, 5.2 MB)](https://github.com/koishiyuji/grok-bot-fleet/releases/download/v0.2.0/grok-bot-fleet-90s-v2-github.mp4) · [Release v0.2.0](https://github.com/koishiyuji/grok-bot-fleet/releases/tag/v0.2.0)
+
 ## The loop in one picture
 ```mermaid
 flowchart LR
