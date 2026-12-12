@@ -17,9 +17,10 @@ The Bots prepare and carry out permitted work. The owner keeps four kinds of dec
 
 ### 90-Second Visual Overview
 
-[![90-second visual overview of the Grok Bot Fleet: click to play the video](https://github.com/koishiyuji/grok-bot-fleet/releases/download/v0.2.0/grok-bot-fleet-90s-v2-thumbnail.png)](https://github.com/koishiyuji/grok-bot-fleet/releases/download/v0.2.0/grok-bot-fleet-90s-v2-github.mp4)
-
-▶ [Watch the 90-second overview video (MP4, 1080p, 5.2 MB)](https://github.com/koishiyuji/grok-bot-fleet/releases/download/v0.2.0/grok-bot-fleet-90s-v2-github.mp4) · [Release v0.2.0](https://github.com/koishiyuji/grok-bot-fleet/releases/tag/v0.2.0)
+> [!TIP]
+> **▶ [Watch / Download the 90-Second Overview Video (`grok-bot-fleet-90s-v2-github.mp4`, 1080p, 5.2 MB)](https://github.com/koishiyuji/grok-bot-fleet/releases/download/v0.2.0/grok-bot-fleet-90s-v2-github.mp4)**
+>
+> A fast, anonymized walkthrough of how one non-engineer founder runs Grok Bot at the center of daily work, sustained long-term by the Bot Lifecycle. Hosted on [Release `v0.2.0`](https://github.com/koishiyuji/grok-bot-fleet/releases/tag/v0.2.0) (with preview still [`grok-bot-fleet-90s-v2-thumbnail.png`](https://github.com/koishiyuji/grok-bot-fleet/releases/download/v0.2.0/grok-bot-fleet-90s-v2-thumbnail.png)) so this git repository stays 100% auditable plain text.
 
 ## The loop in one picture
 ```mermaid
