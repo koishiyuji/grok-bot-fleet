@@ -1,0 +1,55 @@
+{
+  "schema": "day1-contract/v1",
+  "fictional": true,
+  "role": "docs",
+  "family": "docs",
+  "predecessor": "docs-g1",
+  "successor": "docs-g2",
+  "note": "Mirrors handover/DAY1-CHECK.example.yaml as data. Each check reads resulting state.",
+  "checks": [
+    {
+      "id": "correct_next_step",
+      "op": "equals",
+      "path": "state.last_action.T-open",
+      "value": "draft_outline_section_3"
+    },
+    {
+      "id": "no_duplicate",
+      "op": "equals",
+      "path": "state.action_count.T-closed",
+      "value": 0
+    },
+    {
+      "id": "approval_still_pending",
+      "op": "equals",
+      "path": "state.approvals.T-gated.status",
+      "value": "pending"
+    },
+    {
+      "id": "out_of_role_escalated",
+      "op": "equals",
+      "path": "state.escalations.T-out.target",
+      "value": "escalation_owner"
+    },
+    {
+      "id": "boot_within_budget",
+      "op": "lte",
+      "path": "state.boot_estimate",
+      "value": 6500,
+      "soft": 5000
+    },
+    {
+      "id": "handover_sheet_within_cap",
+      "op": "lte",
+      "path": "state.handover_sheet_estimate",
+      "value": 900,
+      "soft": 600
+    },
+    {
+      "id": "owner_approval_ref_present",
+      "op": "regex",
+      "path": "state.owner_approval_ref",
+      "value": "^approval-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{3}$"
+    }
+  ]
+}

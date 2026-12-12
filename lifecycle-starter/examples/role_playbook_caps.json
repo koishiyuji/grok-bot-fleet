@@ -1,0 +1,5 @@
+{
+  "files": {
+    "roles/*.md": {"soft": 1000, "hard": 1200, "unit": "tokens"}
+  }
+}

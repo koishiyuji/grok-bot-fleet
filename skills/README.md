@@ -28,3 +28,8 @@ A skill is a short procedure document that an agent loads **on demand** (not at 
 | [blocker-flag](blocker-flag/SKILL.md) | One-line "I am stopped" flag |
 | [unattended-run](unattended-run/SKILL.md) | Multi-hour unattended runs |
 | [skill-authoring](skill-authoring/SKILL.md) | How to write and update skills |
+| [agent-naming](agent-naming/SKILL.md) | Name format, lifetime ids, generated roster, one source per fact |
+| [skill-or-script](skill-or-script/SKILL.md) | Route a repeat to a skill, a script or a hybrid before building |
+| [host-hygiene](host-hygiene/SKILL.md) | Memory and disk checks, stop proposals, 6-item pre-delete gate, owner-only delete |
+
+Lint any skills folder offline: `python3 lifecycle-starter/lint_skills.py --skills skills --as-of YYYY-MM-DD` ([kit](../lifecycle-starter/README.md)).

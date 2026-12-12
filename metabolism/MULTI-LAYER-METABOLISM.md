@@ -21,7 +21,7 @@ Values are the example values in [`metabolism-budget.example.yaml`](metabolism-b
 
 | Layer | Trigger | Cap | Action | Audit artifact |
 |---|---|---|---|---|
-| **Bot** | 400 / 800 entries re-read; 1,000 warn; 1,200 proposal | Boot 5,000 soft / 6,500 hard (estimated tokens); handover sheet 600 / 900 | Successor created, graded by the [Day-1 check](../handover/DAY1-CHECK.example.yaml); predecessor retired after a 3-day cool-down; owner alone deletes | Ledger row, Day-1 result ([ledger](../handover/ledger.example.yaml)) |
+| **Bot** | 400 / 800 entries re-read; 1,000 warn; 1,200 proposal | Boot 5,000 soft / 6,500 hard (estimated tokens); handover sheet 600 / 900 | Successor created, graded by the [Day-1 check](../handover/DAY1-CHECK.example.yaml); predecessor retired once Day-1 and the handover gate pass, then a 3-day (72 h) cool-down, then the owner alone decides deletion | Ledger row, Day-1 result ([ledger](../handover/ledger.example.yaml)) |
 | **Skill** | Weekly lint; unused 90 days; overlap with another skill | 60 soft / 80 hard skills; description 200 / 250 characters | Merge or archive; one canonical skill per job; fixed repeats move to scripts | Lint report, merge note |
 | **Script** | Weekly; no reader of its output for 4 weeks; failing 3 days | Each job: measure-only, idempotent, timeout, `KEEP_DAYS` | Retire, or fix and re-register; old outputs expire | Job inventory, last-run table |
 | **Rule** | Weekly cap check; a lesson repeated 3 times | Operating rules 1,200 / 1,600; role rules 1,500 / 2,000; summary card 1,000 / 1,300 (estimated tokens) | Distill into one article or one skill step; history to a wiki; never renumber articles | Cap report, amendment note |

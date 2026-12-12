@@ -4,7 +4,7 @@ schema: fleet-ledger/v1
 rules:
   - id: one_head_per_family       # at most one agent per family may hold the role address
   - id: generation_monotonic      # a generation number is never reused or decreased
-  - id: switch_requires_pass      # routing moves to a successor only after day1 status is pass
+  - id: switch_requires_pass      # routing moves to a successor only after day1 status is pass AND the handover gate passed
   - id: delete_requires_owner     # state "deleted" is reachable only by the owner after cooldown
 families:
   - family: X                     # stable logical role address; bots address the family, not the generation

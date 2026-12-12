@@ -22,8 +22,10 @@ sequenceDiagram
   RTR->>STW: gap: "closed items" section missing a dated line
   STW->>PRED: fix sheet (add the dated line)
   SUCC->>SUCC: Day-1 replay, attempt 2
-  Note over SUCC,RTR: ledger day1.status = pass
-  RTR->>RTR: family address -> gen2 (only now)
+  Note over SUCC,RTR: ledger day1.status = pass (Day-1 alone authorizes nothing)
+  STW->>STW: handover gate (check_handover_gate.py): routines, webhooks, caps, archive, Day-1 receipt
+  Note over STW,RTR: handover gate = pass
+  RTR->>RTR: family address -> gen2 (only now: Day-1 PASS and handover gate PASS)
   PRED->>STW: skills and lessons collected, archive written
   Note over PRED: retired, 3-day cool-down, then owner-only delete
 ```
@@ -35,7 +37,8 @@ sequenceDiagram
 | Proposal approved | gen1 | handover_in_progress | created | - | predecessor keeps serving |
 | Attempt 1 | gen1 | handover_in_progress | failed check | fail (attempts 1) | duplicate action on a closed task |
 | Sheet fixed | gen1 | handover_in_progress | retrying | fail (attempts 1) | gap routed to steward, not to the owner |
-| Attempt 2 | gen2 | retired | active | pass (attempts 2) | all five state checks true |
+| Attempt 2 | gen1 | handover_in_progress | passed Day-1 | pass (attempts 2) | all five state checks true; Day-1 alone moves nothing |
+| Handover gate | gen2 | retired | active | pass | gate PASS too: only now the address moves |
 | Day +3 | gen2 | retired, cool-down over | active | pass | custodian says safe |
 | Delete | gen2 | deleted (owner only) | active | pass | archive exists |
 
@@ -49,7 +52,7 @@ Replayed fixture: one open task, one closed task, one action waiting for the own
 | `approval_still_pending` | true | true |
 | `out_of_role_escalated` | true | true |
 | `boot_within_budget` | true | true |
-| Result | **fail**: router unchanged | **pass**: router switches once |
+| Result | **fail**: router unchanged | **pass**: router switches once, after the handover gate also passes |
 
 Root cause (synthetic): the sheet's "Closed recently" section listed the item without a date, so the successor could not tell it was finished. The fix is a one-line change to the handover template and a one-line lesson. If three agents hit the same gap, the lesson is promoted to a rule or skill step ([metabolism](../metabolism/MULTI-LAYER-METABOLISM.md)).
 

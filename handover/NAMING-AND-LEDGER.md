@@ -16,9 +16,9 @@ Example: family `X`, generation 7 hands over to family `X`, generation 8. Everyo
 - **Role-scoped exemptions** (for example the monthly read-only auditor) are recorded per family, so the cleanup script does not retire an agent that is idle by design.
 
 ## Invariants
-1. **One head per family.** At most one agent holds a family's address (during handover the predecessor holds it until the check passes).
+1. **One head per family.** At most one agent holds a family's address (during handover the predecessor holds it until the Day-1 check and the handover gate both pass).
 2. **Generation is monotonic.** Numbers are never reused or lowered.
-3. **Switch requires pass.** The resolver changes the head only when the successor's `day1.status` is `pass`.
+3. **Switch requires both gates.** The resolver changes the head only when the successor's `day1.status` is `pass` **and** `check_handover_gate.py --stage handover` has passed. Day-1 PASS alone authorizes nothing.
 4. **The ledger is generated.** Agents never hand-edit it; they ask the registry steward ([Art.11](../governance/OPERATING-RULES.example.md)).
 5. **Delete is owner-only,** and only after the cool-down and a custodian "safe to delete" ([guardrails](../security/guardrails.md)).
 6. **Archive before delete.** The `archive_ref` must exist.
@@ -27,8 +27,8 @@ Example: family `X`, generation 7 hands over to family `X`, generation 8. Everyo
 | State | Entered when | Leaves when | Actor | Enforcement |
 |---|---|---|---|---|
 | `active` | Created, or a failed handover rolls back | Owner approves handover; or owner puts it to sleep | registry steward script | `technically_enforced` |
-| `handover_in_progress` | Owner approves the proposal; successor created | Day-1 check passes (successor becomes head) or fails (back to `active`) | lifecycle steward | `technically_enforced` (resolver) |
-| `retired` | Day-1 pass; skills and lessons collected; archive written | 3 days plus custodian OK | rules steward and custodian | `owner_mediated` |
+| `handover_in_progress` | Owner approves the proposal; successor created | Day-1 PASS **and** handover gate PASS (successor becomes head; predecessor retired), or either fails (back to `active`) | lifecycle steward | `technically_enforced` (resolver) |
+| `retired` | Day-1 PASS and handover gate PASS; skills and lessons collected; archive written | 3 days plus custodian OK | rules steward and custodian | `owner_mediated` |
 | `deleted` | Owner deletes | terminal | owner | `owner_mediated` |
 
 Optional: `sleeping` (owner request; leftover processes checked), reachable from and returning to `active`.
@@ -37,8 +37,8 @@ Optional: `sleeping` (owner request; leftover processes checked), reachable from
 stateDiagram-v2
   [*] --> active
   active --> handover_in_progress: owner approves proposal
-  handover_in_progress --> active: Day-1 check fails
-  handover_in_progress --> retired: Day-1 check passes (successor takes the family address)
+  handover_in_progress --> active: Day-1 check or handover gate fails
+  handover_in_progress --> retired: Day-1 PASS and handover gate PASS (successor takes the family address)
   retired --> deleted: 3 days + custodian OK + owner
   active --> sleeping: owner request
   sleeping --> active: wake

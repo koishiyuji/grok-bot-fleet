@@ -1,0 +1,56 @@
+# Minimal lifecycle role contracts (generic, machine-readable). Start with compact_mode; split only when a concrete pain appears.
+# Enforcement labels: technically_enforced = a script or permission prevents it; owner_mediated = a person must approve;
+# prompt_only = an instruction the bot is trusted to follow (not enforced by anything here).
+schema: lifecycle-roles/v1
+compact_mode:                       # 5 to 10 bots: one steward does all four jobs
+  steward:
+    does: [keep the ledger current, run count_and_signal.py daily, coordinate handovers, run the weekly boot-cap check]
+    does_not: [delete any agent, approve its own handovers, edit another role's rules, send anything outside]
+    writes: [ledger rows (through the registry script), handover coordination notes, cap reports]
+    escalate_to_owner: [every handover proposal, every delete proposal, a failed Day-1 check after 3 attempts]
+    enforcement:
+      counter_never_mutates: technically_enforced   # count_and_signal.py only opens files for reading
+      day1_gate: technically_enforced               # verify_day1.py exits non-zero on failure
+      handover_approval: owner_mediated
+      delete_after_cooldown: owner_mediated
+      keeping_notes_current: prompt_only
+split_mode:                         # split only when name collisions, unowned scripts or rule bloat appear
+  registry_steward:
+    does: [assign ids and generation numbers, regenerate the ledger, resolve family address to current head]
+    does_not: [propose handovers, grade Day-1 checks, delete agents]
+    writes: [fleet ledger]
+    escalate_to_owner: [any request to reuse or lower a generation number]
+    enforcement: {ledger_script_only: prompt_only, id_naming_convention: prompt_only}   # no write restriction or registry writer ships here
+  lifecycle_monitor:
+    does: [run count_and_signal.py, post one notice per new signal, report cool-down status]
+    does_not: [write the ledger, change thresholds, delete agents, contact the owner directly]
+    writes: [notice board rows, signal report]
+    escalate_to_owner: [none directly; passes handover and delete proposals to handover_coordinator]
+    enforcement: {read_only_counting: technically_enforced, rereading_rules_at_400_800: prompt_only}
+  handover_coordinator:
+    does: [present a handover proposal to the owner, create the successor after approval, run verify_day1.py, copy its receipt object into the day1 receipt (Day-1 PASS alone never authorizes the transfer), run check_handover_gate.py --stage handover, move the role only when both PASS]
+    does_not: [start a handover without owner approval, skip the Day-1 gate or the handover gate, use a receipt from another family or successor, delete the predecessor]
+    writes: [handover notes, day1 receipt, gate result in the ledger request to registry_steward]
+    escalate_to_owner: [handover approval, a third failed Day-1 attempt]
+    enforcement: {day1_gate: technically_enforced, handover_gate: technically_enforced, receipt_binding: technically_enforced, handover_approval: owner_mediated, handover_sheet_quality: prompt_only}
+  rule_cap_steward:
+    does: [check boot size against 5000 soft / 6500 hard, trim or distill rules and skills, keep summary cards short]
+    does_not: [change the core charter alone, edit handover sheets, delete agents]
+    writes: [cap report, trimmed rule files]
+    escalate_to_owner: [any change to the core charter, a hard-cap breach unresolved after 7 days]
+    enforcement: {boot_size_measurement: technically_enforced, trimming_judgement: prompt_only}
+  host_custodian:
+    does: [run memory and disk checks, propose stops for orphaned helper processes, run the 6-item pre-delete gate, execute a delete the owner approved]
+    does_not: [delete without the owner's direct OK, blind SIGKILL, touch the protected list, back up secret or environment files]
+    writes: [host check reports, stop and delete proposals, backup pointers]
+    escalate_to_owner: [every delete, every process stop, shared workspace over its size threshold]
+    enforcement: {pre_delete_gate: technically_enforced, delete_and_stop: owner_mediated, sigterm_with_allowlist: prompt_only}
+  security_auditor:
+    does: [run the redaction scanner, check full files and git status on disk, return PASS or FAIL with file and line only]
+    does_not: [edit audited content, push or publish, print secret values, widen scanner exceptions]
+    writes: [audit verdicts]
+    escalate_to_owner: [every release, any secret found, any unknown credential prompt]
+    enforcement: {scanner_gate: technically_enforced, publish: owner_mediated, auditor_read_only: prompt_only}
+owner_gate:                         # the four actions only a person approves
+  actions: [delete, send_outside, pay, irreversible]
+  enforcement: owner_mediated

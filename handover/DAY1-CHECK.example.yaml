@@ -21,8 +21,9 @@ checks:
 pass_rule: all checks true
 on_pass:
   - ledger: set day1.status = pass
-  - resolver: move family address to successor
-  - predecessor: set retired after archive is written
+  - handover gate: run it next (routines, webhooks, boot caps, archive, Day-1 receipt)
+  - resolver: move family address to successor only after Day-1 PASS AND handover gate PASS
+  - predecessor: set retired at handover gate PASS (archive written), then the 72 h cool-down starts
 on_fail:
   - ledger: set day1.status = fail and attempts += 1
   - resolver: no change (predecessor keeps the role)

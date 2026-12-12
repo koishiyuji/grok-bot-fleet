@@ -1,0 +1,133 @@
+{
+  "active": [
+    {
+      "boot": {
+        "action": "none",
+        "estimated": 3000,
+        "status": "OK"
+      },
+      "entries": 120,
+      "id": "docs-g1",
+      "last_signal_threshold": 0,
+      "next_last_signal_threshold": 0,
+      "owner_approval_required": false,
+      "role": "docs",
+      "signal": null,
+      "status": "below_first_threshold",
+      "threshold_crossed": 0,
+      "unparseable_lines": 0
+    },
+    {
+      "boot": {
+        "action": "none",
+        "estimated": 3000,
+        "status": "OK"
+      },
+      "entries": 430,
+      "id": "intake-g1",
+      "last_signal_threshold": 0,
+      "next_last_signal_threshold": 400,
+      "owner_approval_required": false,
+      "role": "intake",
+      "signal": "REREAD_400",
+      "status": "new_signal",
+      "threshold_crossed": 400,
+      "unparseable_lines": 0
+    },
+    {
+      "boot": {
+        "action": "notify_rules_steward",
+        "estimated": 5200,
+        "status": "OVER_SOFT"
+      },
+      "entries": 850,
+      "id": "ops-g2",
+      "last_signal_threshold": 400,
+      "next_last_signal_threshold": 800,
+      "owner_approval_required": false,
+      "role": "ops",
+      "signal": "REREAD_800",
+      "status": "new_signal",
+      "threshold_crossed": 800,
+      "unparseable_lines": 0
+    },
+    {
+      "boot": {
+        "action": "trim_within_7_days",
+        "estimated": 6600,
+        "status": "OVER_HARD"
+      },
+      "entries": 1230,
+      "id": "planning-g2",
+      "last_signal_threshold": 1000,
+      "next_last_signal_threshold": 1200,
+      "owner_approval_required": true,
+      "role": "planning",
+      "signal": "PROPOSE_HANDOVER_1200",
+      "status": "new_signal",
+      "threshold_crossed": 1200,
+      "unparseable_lines": 0
+    },
+    {
+      "boot": {
+        "action": "none",
+        "estimated": 4000,
+        "status": "OK"
+      },
+      "entries": 415,
+      "id": "research-g3",
+      "last_signal_threshold": 400,
+      "next_last_signal_threshold": 400,
+      "owner_approval_required": false,
+      "role": "research",
+      "signal": null,
+      "status": "already_signaled",
+      "threshold_crossed": 400,
+      "unparseable_lines": 0
+    },
+    {
+      "boot": {
+        "action": "notify_rules_steward",
+        "estimated": 6200,
+        "status": "OVER_SOFT"
+      },
+      "entries": 1050,
+      "id": "support-g5",
+      "last_signal_threshold": 800,
+      "next_last_signal_threshold": 1000,
+      "owner_approval_required": false,
+      "role": "support",
+      "signal": "WARN_1000",
+      "status": "new_signal",
+      "threshold_crossed": 1000,
+      "unparseable_lines": 0
+    }
+  ],
+  "as_of": "2026-12-12",
+  "mutations": "none (read-only measure script)",
+  "retired": [
+    {
+      "auto_delete": false,
+      "cooldown_hours_remaining": 0,
+      "id": "legacy_sync-g4",
+      "owner_approval_required": true,
+      "role": "legacy_sync",
+      "status": "ELIGIBLE_DELETE_PROPOSAL"
+    },
+    {
+      "auto_delete": false,
+      "cooldown_hours_remaining": 68,
+      "id": "pilot-g1",
+      "owner_approval_required": false,
+      "role": "pilot",
+      "status": "COOLDOWN_ACTIVE"
+    }
+  ],
+  "schema": "lifecycle-signals/v1",
+  "summary": {
+    "active_agents": 6,
+    "delete_proposals": 1,
+    "handover_proposals": 1,
+    "new_signals": 4
+  }
+}

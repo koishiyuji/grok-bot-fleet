@@ -34,6 +34,17 @@ A fleet of 5 to 10 bots needs only four things. Everything else in this reposito
 
 Add a separate registry steward, script steward or read-only health dock only when a concrete pain appears (name collisions, scripts nobody owns, rule files growing past their caps). Those triggers are suggestions, not measured thresholds.
 
+**Run it:** [lifecycle-starter](lifecycle-starter/README.md) is a runnable offline kit on synthetic data: `bash lifecycle-starter/run_demo.sh`.
+
+| Layer | Scripts (stdlib Python, read-only, zero model calls) | Status |
+|---|---|---|
+| Bot | `count_and_signal.py`, `plan_nudges.py`, `verify_day1.py`, `check_handover_gate.py` | Thresholds and gates are **policy**; logic **tested** on synthetic data |
+| Rule | `check_token_caps.py` | Caps are **policy**; the estimate is a heuristic, not provider counts |
+| Skill | `lint_skills.py` | Caps and 90-day rule are **policy** |
+| Script | `check_schedule_inventory.py` | Model-call and job counts on the real fleet are **measured** ([snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot)); this checker is tested on synthetic data only |
+
+Tests: `python3 -B -m unittest discover -s lifecycle-starter/tests -v` (`-B`: no bytecode files for the release scanner to reject) (boundaries, fail-closed input, determinism, read-only). **Unmeasured:** whether these thresholds are optimal and whether the checks improve outcomes. Role playbooks: [lifecycle-starter/roles](lifecycle-starter/roles/README.md).
+
 ## The loop at a glance
 ```mermaid
 flowchart LR
@@ -41,12 +52,16 @@ flowchart LR
     ROLE["Business role<br/>operations, research, publishing"]
   end
   subgraph ORGANS["Foundation (small, measured upkeep)"]
-    CNT["Counter scripts<br/>zero model calls"] -->|400 / 800 / 1,000 / 1,200 entries| PROP["Handover proposal"]
+    CNT["Counter scripts<br/>zero model calls"] -->|400 / 800 entries| REREAD["Re-read core files,<br/>write handover note"]
+    CNT -->|1,000 entries| NOTE["Early notice"]
+    CNT -->|1,200 entries| PROP["Handover proposal"]
     PROP -->|owner approves| SUCC["Successor boots<br/>5,000 soft / 6,500 hard"]
     SUCC --> DAY1{"Day-1 state check"}
     DAY1 -->|fail: predecessor keeps role| STW["Steward fixes sheet, rule or skill"]
     STW --> SUCC
-    DAY1 -->|pass: family address moves| ROLE
+    DAY1 -->|pass| GATE{"Handover gate<br/>routines, webhooks, caps, archive"}
+    GATE -->|fail: predecessor keeps role| STW
+    GATE -->|pass: family address moves,<br/>predecessor retired, 72 h cool-down| ROLE
     MET["Metabolism of skills, scripts, rules<br/>caps, merge, distill lessons"]
   end
   AUD(["Read-only health dock<br/>monthly audit, proposes and stops"])
@@ -81,7 +96,7 @@ Published research already shows that long-lived agents lose reliability. This r
 | **Compression**: writing and rewriting drops future-relevant details | Key decisions go to files as they happen; only the one-sheet handover crosses a generation |
 | **Interference**: accumulated similar memories crowd out the target fact | Skill, script and rule caps; merge, archive, retire; one canonical skill per job |
 | **Revision**: changed or derived state is not updated correctly | Canonical rule files, plus scheduled re-reads and a rewritten handover sheet at 400 / 800 entries |
-| **Maintenance**: lifecycle events trigger regressions | Graded Day-1 state check before the role moves; separated foundation roles; monthly read-only audit |
+| **Maintenance**: lifecycle events trigger regressions | Graded Day-1 state check and a handover gate, both passing, before the role moves; separated foundation roles; monthly read-only audit |
 
 **Evidence boundary:** the sources establish that agents degrade with longer context, longer conversations and accumulated memory. This fleet documents its operating practices and the counts in the [production snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot). It has **not yet measured its own quantitative aging curve**, and it does not claim that its thresholds (400 / 800 / 1,200 entries) are optimal. Mapping by layer: [multi-layer metabolism](metabolism/MULTI-LAYER-METABOLISM.md).
 
@@ -94,6 +109,7 @@ Each claim is labelled by what backs it today.
 | Entry-count lifecycle signals | Policy; counter shown in the offline demo on synthetic data | [lifecycle](handover/lifecycle.md), [demo](zero-token-scheduler/examples/weekly-digest-demo/README.md) |
 | Day-1 state check with failed and passing attempts | Synthetic worked trace and check definition; real pass rates not yet published | [trace](handover/HANDOVER-WORKED-TRACE.md), [check](handover/DAY1-CHECK.example.yaml) |
 | Digest collection with zero model calls | Runnable offline example; two runs byte-identical | [case](zero-token-scheduler/CASE-weekly-digest.md) |
+| Lifecycle counter, Day-1 verifier, role contracts | Runnable offline code on **synthetic fictional data**; deterministic and read-only; proves the logic, not production performance or optimal thresholds | [starter kit](lifecycle-starter/README.md) |
 | Release scanner | Executable script; exit 0 only when clean | [scanner](scripts/check-redaction.sh) |
 | Weekly maintenance share | **One real recorded week** (log-entry growth, week of 11/29: lifecycle 7%, other foundation 34%, output-facing 59%); a scheduled weekly job now appends the series; multi-week series not yet published; token share not measured | [snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot) |
 | Fleet composition, handovers, scheduled jobs, skill count | **Measured 2026-12-11** from the operator's deployment (counts only); method and gaps listed | [snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot) |
@@ -111,7 +127,7 @@ Enforcement labels used across the documents: `technically_enforced` (a script o
 
 **Units.** An *entry* is one message in an agent's chat log (counted by a script). A *turn* is one user-or-agent message exchange. The production maintenance share is measured on entry growth (a proxy for turns). Token figures are estimates (Japanese characters / 2 + other characters / 4), not provider counts.
 
-**Re-check the executable parts:** `make verify` runs the release scanner and the offline digest demo.
+**Re-check the executable parts:** `make verify` runs the release scanner, the offline digest demo and the lifecycle starter demo.
 
 ## Terms used here
 - **Agent**: one Grok Bot instance with a role. **Role**: a job area shared by successive agents (e.g. research).
@@ -178,7 +194,8 @@ More detail and four further diagrams: [ARCHITECTURE.md](ARCHITECTURE.md).
 | [README.md](README.md) | This overview |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Rule hierarchy, lifecycle, zero-token scheduling, approval flow, devices |
 | [LICENSE](LICENSE) | MIT |
-| [Makefile](Makefile) | `make verify`: release scanner + offline digest determinism test |
+| [Makefile](Makefile) | `make verify`: release scanner + offline digest and lifecycle demos |
+| [lifecycle-starter/README.md](lifecycle-starter/README.md) | Runnable lifecycle kit: seven read-only checks across bot, rule, skill and script layers, six role playbooks, unit tests, synthetic fixtures |
 | [governance/CORE-CHARTER.example.md](governance/CORE-CHARTER.example.md) | Core principles and the amendment rule |
 | [governance/OPERATING-RULES.example.md](governance/OPERATING-RULES.example.md) | Shared operating articles (zero-token scripts, blocker flag, decision cards, caps, role addressing, notice board) |
 | [governance/roles/ROLE-RULES.example.md](governance/roles/ROLE-RULES.example.md) | A role's rules with name / does / does_not / escalate front matter |

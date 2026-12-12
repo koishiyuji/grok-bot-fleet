@@ -1,0 +1,22 @@
+[
+  {"id": "count-entries", "agent": "steward-g1", "owner": "lifecycle-monitor", "reader": "handover-coordinator",
+   "model_calls": 0, "schedule": "daily", "enabled": true, "action": "count_and_signal",
+   "runs": [{"date": "2026-12-10", "ok": true}, {"date": "2026-12-11", "ok": true}, {"date": "2026-12-12", "ok": true}]},
+  {"id": "count-entries-copy", "agent": "monitor-g2", "owner": "lifecycle-monitor", "reader": "handover-coordinator",
+   "model_calls": 0, "schedule": "daily", "enabled": true, "action": "count_and_signal",
+   "runs": [{"date": "2026-12-12", "ok": true}]},
+  {"id": "cap-check", "agent": "steward-g1", "owner": "rule-skill-curator", "reader": "rule-skill-curator",
+   "model_calls": 0, "schedule": "weekly", "enabled": true,
+   "runs": [{"date": "2026-12-07", "ok": true}]},
+  {"id": "disk-check", "agent": "custodian-g1", "owner": "host-custodian", "reader": "",
+   "model_calls": 0, "schedule": "weekly", "enabled": true,
+   "runs": [{"date": "2026-12-01", "ok": true}]},
+  {"id": "inbox-poll", "agent": "ops-g2", "owner": "ops", "reader": "ops",
+   "model_calls": 2, "schedule": "daily", "enabled": true,
+   "runs": [{"date": "2026-12-08", "ok": false}, {"date": "2026-12-09", "ok": false},
+            {"date": "2026-12-10", "ok": false}, {"date": "2026-12-11", "ok": false}, {"date": "2026-12-12", "ok": false}]},
+  {"id": "weekly-digest", "agent": "steward-g1", "owner": "lifecycle-monitor", "reader": "owner",
+   "model_calls": 1, "model_reason": "writes the two-line judgement after the zero-model collection",
+   "schedule": "weekly", "enabled": true,
+   "runs": [{"date": "2026-12-07", "ok": true}]}
+]

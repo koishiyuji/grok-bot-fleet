@@ -21,7 +21,7 @@ layers:
     trigger_proposal: 1200              # owner decides; never automatic
     boot_budget:      {soft: 5000, hard: 6500, unit: estimated_tokens}
     handover_sheet:   {soft: 600,  hard: 900,  unit: estimated_tokens}
-    action: successor created, graded by the Day-1 state check, predecessor retired after cool-down
+    action: successor created and graded by the Day-1 state check; predecessor retired at handover PASS (Day-1 and handover gate), then a 72 h cool-down, then the owner decides deletion
     cooldown_days: 3
     audit_artifact: ledger row + Day-1 check result
     mutated_by: lifecycle-steward

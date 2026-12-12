@@ -1,0 +1,71 @@
+{
+  "schema": "fleet-ledger-lite/v1",
+  "fictional": true,
+  "note": "Fictional fleet. Roles, ids and dates are invented. Not production data. Read-only input for count_and_signal.py.",
+  "agents": [
+    {
+      "id": "docs-g1",
+      "role": "docs",
+      "state": "active",
+      "log": "docs-g1.jsonl",
+      "boot_file": "docs-g1.boot.md",
+      "last_signal_threshold": 0
+    },
+    {
+      "id": "intake-g1",
+      "role": "intake",
+      "state": "active",
+      "log": "intake-g1.jsonl",
+      "boot_file": "intake-g1.boot.md",
+      "last_signal_threshold": 0
+    },
+    {
+      "id": "research-g3",
+      "role": "research",
+      "state": "active",
+      "log": "research-g3.jsonl",
+      "boot_file": "research-g3.boot.md",
+      "last_signal_threshold": 400
+    },
+    {
+      "id": "ops-g2",
+      "role": "ops",
+      "state": "active",
+      "log": "ops-g2.jsonl",
+      "boot_file": "ops-g2.boot.md",
+      "last_signal_threshold": 400
+    },
+    {
+      "id": "support-g5",
+      "role": "support",
+      "state": "active",
+      "log": "support-g5.jsonl",
+      "boot_file": "support-g5.boot.md",
+      "last_signal_threshold": 800
+    },
+    {
+      "id": "planning-g2",
+      "role": "planning",
+      "state": "active",
+      "log": "planning-g2.jsonl",
+      "boot_file": "planning-g2.boot.md",
+      "last_signal_threshold": 1000
+    },
+    {
+      "id": "legacy_sync-g4",
+      "role": "legacy_sync",
+      "state": "retired",
+      "retired_at": "2026-12-08T09:00:00Z",
+      "archive_ref": "archive/legacy_sync/gen4",
+      "custodian_safe_to_delete": true
+    },
+    {
+      "id": "pilot-g1",
+      "role": "pilot",
+      "state": "retired",
+      "retired_at": "2026-12-11T20:00:00Z",
+      "archive_ref": "archive/pilot/gen1",
+      "custodian_safe_to_delete": true
+    }
+  ]
+}

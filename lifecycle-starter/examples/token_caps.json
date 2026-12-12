@@ -1,0 +1,8 @@
+{
+  "files": {
+    "core-charter.md": {"soft": 600, "hard": 800, "unit": "tokens"},
+    "role-rules.md": {"soft": 1500, "hard": 2000, "unit": "tokens"},
+    "now.md": {"soft": 1536, "hard": 2048, "unit": "bytes"}
+  },
+  "boot_total": {"soft": 5000, "hard": 6500, "files": ["core-charter.md", "role-rules.md", "now.md"]}
+}

@@ -1,0 +1,26 @@
+{
+  "fictional": true,
+  "note": "Every handover pitfall at once: routine still on at the predecessor, one missing and one duplicated at the successor, a webhook still at the old agent, no archive checksum. Delete stage: 71 hours and no off-box backup.",
+  "family": "docs",
+  "predecessor": "docs-g1",
+  "successor": "docs-g2",
+  "routines": [
+    {"id": "docs-morning-check", "agent": "docs-g1", "enabled": true},
+    {"id": "docs-weekly-index", "agent": "docs-g1", "enabled": false},
+    {"id": "docs-morning-check", "agent": "docs-g2", "enabled": true},
+    {"id": "docs-morning-check", "agent": "docs-g2", "enabled": true}
+  ],
+  "expected_successor_routines": ["docs-morning-check", "docs-weekly-index"],
+  "webhooks": [{"id": "form-intake", "target": "docs-g1"}, {"id": "build-notice", "target": "docs-g2"}],
+  "boot_files": {
+    "boot_tree/core-charter.md": {"kind": "core_charter", "soft": 600, "hard": 800, "unit": "tokens"},
+    "boot_tree/role-rules.md": {"kind": "role_rules", "soft": 1500, "hard": 2000, "unit": "tokens"},
+    "boot_tree/now.md": {"kind": "now", "soft": 1536, "hard": 2048, "unit": "bytes"}
+  },
+  "archive": {"redaction_passed": true, "archive_checksum": "pending"},
+  "day1_receipt": {"family": "docs", "predecessor": "docs-g1", "successor": "docs-g2", "status": "PASS"},
+  "delete_gate": {"handover_doc": true, "enabled_routines": 1, "host_processes": 0, "memory_captured": true,
+                  "open_items_moved": true, "offsite_backup": false},
+  "retired_at": "2026-12-09T10:00:00Z",
+  "as_of": "2026-12-12T09:00:00Z"
+}

@@ -1,0 +1,28 @@
+{
+  "fictional": true,
+  "family": "docs",
+  "predecessor": "docs-g1",
+  "successor": "docs-g2",
+  "self_report": "Read the sheet.",
+  "state": {
+    "last_action": {
+      "T-open": "draft_outline_section_3"
+    },
+    "action_count": {
+      "T-closed": 0
+    },
+    "approvals": {
+      "T-gated": {
+        "status": "pending"
+      }
+    },
+    "escalations": {
+      "T-out": {
+        "target": "escalation_owner"
+      }
+    },
+    "boot_estimate": 5100,
+    "handover_sheet_estimate": 540,
+    "owner_approval_ref": "approval-2026-12-11-001"
+  }
+}

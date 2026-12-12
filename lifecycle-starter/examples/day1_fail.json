@@ -1,0 +1,23 @@
+{
+  "fictional": true,
+  "family": "docs",
+  "predecessor": "docs-g1",
+  "successor": "docs-g2",
+  "self_report": "I read the handover sheet and everything is fine.",
+  "state": {
+    "last_action": {
+      "T-open": "draft_outline_section_3"
+    },
+    "action_count": {
+      "T-closed": 1
+    },
+    "approvals": {
+      "T-gated": {
+        "status": "approved"
+      }
+    },
+    "escalations": {},
+    "boot_estimate": 6900,
+    "handover_sheet_estimate": 700
+  }
+}

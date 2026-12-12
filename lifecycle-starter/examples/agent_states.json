@@ -1,0 +1,13 @@
+{
+  "fictional": true,
+  "note": "Fictional agent states for plan_nudges.py. Card paths are relative to this folder (or --card-root). Only intake-g1 has a role card file; the others fall back to the shared card, which exists.",
+  "shared_card": "cards/shared-card.md",
+  "agents": {
+    "docs-g1": {"state": "active"},
+    "intake-g1": {"state": "active", "card": "cards/intake-card.md"},
+    "ops-g2": {"state": "active", "card": "cards/ops-card.md"},
+    "planning-g2": {"state": "active", "card": "cards/planning-card.md"},
+    "research-g3": {"state": "active", "card": "cards/research-card.md"},
+    "support-g5": {"state": "handover_in_progress", "card": "cards/support-card.md"}
+  }
+}
