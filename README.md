@@ -2,7 +2,7 @@
 
 **An operating model for long-lived business roles on Grok Bot: how one non-engineer operator keeps about 40 Grok Bots (43 on 2026-12-11) productive across generations.**
 
-Each agent (one Grok Bot) has a role, a bounded memory, a short life, and a clear boundary on what it may do alone. The operator reads short reports in Japanese and taps one-click decision cards; the bots do the rest. This repository is a **sanitized, generic template** of how that system is organized: rules, lifecycle, token-saving scripts, and guardrails. It contains no real people, customers, hosts, or credentials.
+Each agent (one Grok Bot) has a role, a bounded memory, a short life, and a clear boundary on what it may do alone. The operator reads short reports in Japanese and taps one-click decision cards; the bots do the rest. This repository is a **sanitized, generic template** of how that system is organized: rules, lifecycle, token-saving scripts, and guardrails. The example templates contain no real people, customers, hosts, or credentials.
 
 > Built and operated with Grok Bot. Documents are in short English Markdown on purpose (token-light); only the owner-facing layer is Japanese.
 
@@ -221,6 +221,18 @@ More detail and four further diagrams: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Before publishing a fork
 Run `bash scripts/check-redaction.sh` (must print `CLEAN`), then have a security review and an explicit owner OK. See [security/guardrails.md](security/guardrails.md).
+
+## Author
+**Yuji Koishi** — Founder of **FastDOCTOR Inc.** (Japan's after-hours emergency house-call and telehealth platform, founded 2016), where he led field operations and growth before becoming an independent investor and operator. Not a software engineer by background; this repository captures the operational discipline used to keep a 43-bot Grok Bot fleet running in daily business work.
+
+Selected honors received by FastDOCTOR Inc.:
+- **#1, Forbes JAPAN Startup of the Year 2023** (*Japan's Entrepreneur Ranking*)
+- **Japan Startup Award 2025** — Minister of Health, Labour and Welfare Award
+- **METI J-Startup** & **J-Startup Impact** (Ministry of Economy, Trade and Industry, Japan)
+- **Good Design Gold Award 2022** (*BEST 100*) · **Japan Service Award** (Excellence & Special Jury Award) · **ICC Startup Catapult Winner** (2019)
+
+Public profiles & interviews (Japanese): [Wantedly](https://www.wantedly.com/id/yuji_koishi) · [FastDOCTOR staff note](https://note.com/fastdoctor/n/n3e1ad4c6205b) · [Repro founder talk](https://repro.io/events/20240405/) · [LISKUL interview](https://liskul.com/interview_fastdoctor-20129)  
+Weekly fleet notes on X: [@iwasan1478](https://x.com/iwasan1478)
 
 ## License
 MIT. See [LICENSE](LICENSE).
