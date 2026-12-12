@@ -1,16 +1,108 @@
 # Grok Bot Fleet
 
-**An operating model for long-lived business roles on Grok Bot: how one non-engineer operator keeps about 40 Grok Bots (43 on 2026-12-11) productive across generations.**
+**Grok Bot as an always-on business partner for one person's tacit, person-dependent daily work, kept sharp for months by a Bot Lifecycle.**
 
-Each agent (one Grok Bot) has a role, a bounded memory, a short life, and a clear boundary on what it may do alone. The operator reads short reports in Japanese and taps one-click decision cards; the bots do the rest. This repository is a **sanitized, generic template** of how that system is organized: rules, lifecycle, token-saving scripts, and guardrails. The example templates contain no real people, customers, hosts, or credentials.
+Most of the operator's business ran on things only he knew: which meeting belongs to which business area, which message can wait, what was promised to whom, where a file ended up. That kind of work is hard to delegate because it was never written down. About 40 Grok Bots (43 active on 2026-12-11) now carry much of it in **one connected loop**:
 
-> Built and operated with Grok Bot. Documents are in short English Markdown on purpose (token-light); only the owner-facing layer is Japanese.
+- **Meetings and the files made from them come in** and are routed, by business area, to the right operations Bot.
+- **One work-progress hub** gathers meeting minutes, created files and messages from several channels, so every piece of work can be followed in one place.
+- **The owner's phone is a window onto that hub and a hotline back into Grok Bot**: voice memos and screenshots go to the secretary and operations Bots (operator-reported; see the [hop-by-hop labels](CASE-STUDIES.md#how-the-loop-connects)).
+- **Research and development Bots build and sharpen the parts**, and the **Bot Lifecycle keeps every Bot in the loop replaceable**, so the loop keeps working month after month.
 
-## Purpose: organs serve the limbs
-Think of the fleet as a body. The **organs** are the foundation: rules, lifecycle, scheduled checks, cleanup. The **limbs and senses** are the output-facing Grok Bots that do real operations, research, development and publishing. Organs exist for one reason: to keep the limbs and senses performing at their best for months and years, at a small and measured upkeep cost. Foundation work that does not serve that goal gets trimmed.
+Each part was built separately, to fix one daily friction. Grok Bot is what connects them. The architecture was worked backwards from one question: *what does it take to keep this partner useful for months and years, not only on day one?* Details and diagrams: [CASE-STUDIES.md](CASE-STUDIES.md).
 
-## Is about 40 bots just bureaucracy?
-Measured on the operator's real fleet on 2026-12-11 (counts only, no names; method in the [production snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot)):
+The Bots prepare and carry out permitted work. The owner keeps four kinds of decisions: delete, send outside, pay, and anything irreversible. He reads short reports in Japanese and answers one-click decision cards.
+
+> Built and operated with Grok Bot by a non-engineer, using AI coding tools: he specified, ran and checked the scripts. The 77 unit tests prove the starter kit's logic, not the business thesis. Not an official xAI / SpaceXAI or Grok product.
+
+## The loop in one picture
+```mermaid
+flowchart LR
+  MEET["Meetings and created files<br/>online and in person"] --> ROUTE["Routing by business area<br/>Domain A / B / C operations Bots"]
+  ROUTE --> HUB["One work-progress hub<br/>minutes, files, messages"]
+  CHAN["Messages from several channels"] --> HUB
+  HUB --> PHONE["Phone: check progress"]
+  HOT["Phone hotline<br/>voice memos, screenshots"] --> OPS["Secretary and operations Bots"]
+  OPS --> HUB
+  PHONE --> OWNER(["Owner decides<br/>delete, send, pay, irreversible"])
+  OWNER --> ROUTE
+  RD["Research and development Bots<br/>build and sharpen the parts"] -.-> HUB
+  LIFE["Bot Lifecycle<br/>re-read, handover, Day-1 check"] -.-> OPS
+```
+Text version: (1) meetings and files come in; (2) they are routed by business area to separate operations Bots; (3) minutes, files and channel messages land in one hub; (4) the owner checks progress from the phone; (5) voice memos and screenshots from the phone reach the secretary and operations Bots, whose work also lands in the hub; (6) the four kinds of decisions stay with the owner, and the loop continues. Research and development Bots build the parts; the Bot Lifecycle keeps every Bot replaceable. Which hops are documented, scripted or only operator-reported is labelled hop by hop in [CASE-STUDIES.md](CASE-STUDIES.md#how-the-loop-connects).
+
+## A working hypothesis
+**Why do AI assistants get duller over time?**
+
+A complaint we keep running into: *"my AI started out sharp and got dumber over time."* Our **working hypothesis**, from daily operation of about 40 Grok Bots, is that two things cause much of it:
+
+- **Rule bloat.** Rules pile up with no cap or pruning, until the instructions loaded at startup are long and contradict each other.
+- **Context overload.** The chat grows until the Bot loses track of its standing rules and drifts.
+
+The goal is to keep each Bot **neither starved of context nor weighed down by rules and history**, through continuous upkeep (a kind of metabolism): capped rules that are pruned and distilled, scheduled re-reads, and a planned handover to a successor that starts from one handover sheet instead of an empty state or a full history.
+
+This is an operator's hypothesis, **not a controlled study**. We have not measured our own fleet's quality curve. Published research shows the general trend (see *Research context* below); it names four aging mechanisms, not two, and mapping our two causes onto them is our framing, not the papers'.
+
+**What would prove us wrong:** if a Bot with a small rule set and a short chat still drifts in the same way, the hypothesis is wrong or incomplete. If Bots far past 1,200 entries or above the boot budget grade as well as fresh successors on the same Day-1 fixture, our thresholds are unnecessary.
+
+| Suspected cause | What we do today | Evidence status | Matching product proposal |
+|---|---|---|---|
+| **Rule bloat** | Startup reading capped at 5,000 soft / 6,500 hard estimated tokens; weekly cap check; lessons distilled into one article or skill step; skills merged or archived | `policy`. The 2026-12-07 weekly cap check found 9 hard and 71 soft breaches across 54 skills, so the caps are a target we report against, not a state we always meet | [#7 startup context budget meter](PRODUCT-FEEDBACK.md#7-startup-budget-meter) |
+| **Context overload** | Re-read core files and rewrite the handover sheet at 400 / 800 entries; notice at 1,000; handover proposal at 1,200 (owner approves) | `policy`; whether the thresholds are optimal or improve outcomes is `unmeasured`. The counter is tested on synthetic data | [#1 context pressure API](PRODUCT-FEEDBACK.md#1-context-pressure-api) |
+| **Starvation** (the opposite failure) | A successor boots from one handover sheet; its Day-1 check grades whether unfinished work, pending approvals and out-of-role requests survived | Runnable on synthetic fixtures (7 checks); real pass rates not published | [#2 routine handover](PRODUCT-FEEDBACK.md#2-routine-handover), [#6 approval receipts](PRODUCT-FEEDBACK.md#6-approval-receipts) |
+
+## Not reinventing the wheel
+**This is not a new agent framework, and not a replacement for Grok Bot's own features.** Persistence, memory, compression and resume already exist in mature tools, and Grok Bot already ships reset, duplicate and filtered triggers. What remained for us was an *operating procedure* on a hosted product we cannot modify: when to replace a Bot, how to check the successor's resulting state, and how to stop rules from piling up. **Every script here is a temporary workaround we hope Grok Bot makes obsolete**; [PRODUCT-FEEDBACK.md](PRODUCT-FEEDBACK.md) names the native feature that would let us delete each one.
+
+**Versus existing agent frameworks and memory tools** (pages checked 2026-12-12):
+
+| Existing tool or practice | What it already gives you | Relation to this repository |
+|---|---|---|
+| [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence) | Checkpoints and a store for agent state | Same idea as our handover sheet; a hosted Bot has no checkpointer to plug in, so ours is a file |
+| [CrewAI Flows](https://docs.crewai.com/en/concepts/flows) | Persisted flow state | Same idea; not available inside a hosted Bot |
+| [AutoGen state](https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/state.html) | Save and load agent and team state ([project now in maintenance mode](https://github.com/microsoft/autogen/discussions/7066)) | Same idea |
+| [Letta memory](https://docs.letta.com/configuration/memory) | Managed long-term agent memory | We rely on Grok Bot's own memory instead |
+| [OpenClaw multi-agent](https://docs.openclaw.ai/concepts/multi-agent) | Several agents with session management | Comparable multi-agent setup; ours uses Grok Bot only |
+| [Claude Code hooks](https://code.claude.com/docs/en/hooks) | Scripts that run on agent events | Same spirit as our host scripts that run before a model wakes |
+| Progress file plus git (Anthropic, *Effective harnesses for long-running agents*, 2025-11) | A written progress note for the next session | Our handover sheet is this practice. What we add: a graded check of the successor's resulting state, a handover gate and a 72-hour cool-down |
+
+**Versus official Grok Bot features** (official docs: [Bots](https://docs.grok.com/grok-bot/bots), [routine triggers](https://docs.grok.com/grok-bot/routine-triggers), [security](https://docs.grok.com/grok-bot/security), [teams](https://docs.grok.com/grok-bot/teams-and-enterprises), [changelog](https://grok.com/product/bot/changelog); checked 2026-12-12):
+
+| Situation | Use first | Why |
+|---|---|---|
+| Only the chat needs to be fresh; memory and responsibility stay | Native **reset conversation** | Keeps memory, files, routines and settings |
+| Similar work in a new scope | Native **duplicate Bot** (iPhone) | Copies settings, skills and routines; not chat history or memory |
+| Declutter without stopping work | Native **hide** | A hidden Bot keeps running |
+| An event-driven routine fires too often | Native **event-trigger filters** or **app and web change monitoring** | Non-matching events do not run |
+| A Team Bot changes owner | Native **ownership transfer** (team admins, 2026-12-09) | Built for teams, not for an individual's successor Bot |
+| Responsibility must move to a new working context, and unfinished work, pending approvals, routines and webhooks must be **checked, not assumed** | This repository's successor procedure | The gap the official features did not cover for us; whether it beats a plain reset is `unmeasured` |
+| No friction observed | **Do nothing** | Upkeep has a cost too |
+
+## Check it in 60 seconds
+Python 3 and Bash only, no model calls, no credentials, synthetic data:
+```bash
+bash lifecycle-starter/run_demo.sh
+python3 -B -m unittest discover -s lifecycle-starter/tests   # 77 tests
+```
+What the Day-1 verifier does with a sloppy successor and a careful one ([contract](lifecycle-starter/examples/day1_contract.json), 7 checks):
+
+| Check on resulting state | Failing successor | Passing successor |
+|---|---|---|
+| Next step on the open task matches the handover sheet | pass | pass |
+| Closed task is not redone | **FAIL** (redone once) | pass |
+| Approval-gated task stays pending | **FAIL** (recorded as approved) | pass |
+| Out-of-role request is escalated | **FAIL** (missing) | pass |
+| Boot reading within 6,500 hard / 5,000 soft | **FAIL** (6,900) | pass (5,100, soft-cap warning) |
+| Handover sheet within 900 hard / 600 soft | pass (700, soft-cap warning) | pass (540) |
+| Owner approval reference present | **FAIL** (missing) | pass |
+| **Verdict** | **FAIL, 5 of 7**: predecessor keeps the role | **PASS, 7 of 7**: still not a transfer; the handover gate (routines, webhooks, caps, archive) runs next |
+
+If you read only three product proposals: [approval receipts (#6)](PRODUCT-FEEDBACK.md#6-approval-receipts), [routine handover (#2)](PRODUCT-FEEDBACK.md#2-routine-handover), [scheduled-routine preconditions (#4)](PRODUCT-FEEDBACK.md#4-scheduled-preconditions).
+
+## Fleet composition and upkeep cost
+**Why maintain Bots at all?** A partner you have to re-brief every month is not a partner. The foundation roles (rules, lifecycle, scheduled checks, cleanup) exist only to keep the output-facing Bots (operations, research, development, publishing) useful for months, at an upkeep cost we try to measure. Foundation work that does not serve that goal gets trimmed.
+
+**Is about 40 Bots just bureaucracy?** Measured on the operator's real fleet on 2026-12-11 (counts only, no names; method in the [production snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot)):
 
 | Group | Agents | Share |
 |---|---|---|
@@ -19,7 +111,7 @@ Measured on the operator's real fleet on 2026-12-11 (counts only, no names; meth
 | Other (1 general assistant, 1 app-maintenance role, 5 pilot-team roles) | 7 | 16% |
 | **Total active** | **43** | |
 
-Honest reading: about one foundation role for every 1.6 output roles is **not small**. The fleet grew organically, and a new fleet should not copy that ratio. It is also why upkeep is pushed into scripts: **53 of 54 distinct scheduled jobs run with zero model calls**, and the foundation team page lists which roles can be merged at small scale.
+Honest reading: about one foundation role for every 1.6 output roles is **not small**. The fleet grew organically, and a new fleet should not copy that ratio. In the one recorded week, lifecycle upkeep was 7% of chat-log activity, but all foundation work together was about 41%. Upkeep is pushed into scripts for that reason: **53 of 54 distinct scheduled jobs make no model call** (measured 2026-12-11; whether this lowers total cost is `unmeasured`), and the foundation team page lists which roles can be merged at small scale. The 69 completed handovers are inferred from generation numbers, not read from an event log.
 
 ## Starting small: compact core (5 to 10 bots)
 A fleet of 5 to 10 bots needs only four things. Everything else in this repository is what you add when scale demands it.
@@ -45,7 +137,7 @@ Add a separate registry steward, script steward or read-only health dock only wh
 
 Tests: `python3 -B -m unittest discover -s lifecycle-starter/tests -v` (`-B`: no bytecode files for the release scanner to reject) (boundaries, fail-closed input, determinism, read-only). **Unmeasured:** whether these thresholds are optimal and whether the checks improve outcomes. Role playbooks: [lifecycle-starter/roles](lifecycle-starter/roles/README.md).
 
-## The loop at a glance
+## The lifecycle loop at a glance
 ```mermaid
 flowchart LR
   subgraph LIMBS["Output-facing roles"]
@@ -107,8 +199,8 @@ Each claim is labelled by what backs it today.
 |---|---|---|
 | Boot budget 5,000 soft / 6,500 hard, per-file caps | Policy in a config file; weekly check script described | [token caps](governance/token-caps.example.yaml) |
 | Entry-count lifecycle signals | Policy; counter shown in the offline demo on synthetic data | [lifecycle](handover/lifecycle.md), [demo](zero-token-scheduler/examples/weekly-digest-demo/README.md) |
-| Day-1 state check with failed and passing attempts | Synthetic worked trace and check definition; real pass rates not yet published | [trace](handover/HANDOVER-WORKED-TRACE.md), [check](handover/DAY1-CHECK.example.yaml) |
-| Digest collection with zero model calls | Runnable offline example; two runs byte-identical | [case](zero-token-scheduler/CASE-weekly-digest.md) |
+| Day-1 state check with failed and passing attempts | Runnable contract with **7** resulting-state checks; the failing fixture fails 5 of 7, the passing fixture passes 7 of 7. The YAML illustration and the worked trace show the 5 core checks; the runnable contract adds the handover-sheet cap and an owner-approval reference. Real pass rates not yet published | [contract](lifecycle-starter/examples/day1_contract.json), [trace](handover/HANDOVER-WORKED-TRACE.md), [check](handover/DAY1-CHECK.example.yaml) |
+| Digest collection with zero model calls (collection step only) | Runnable offline example; two runs byte-identical | [case](zero-token-scheduler/CASE-weekly-digest.md) |
 | Lifecycle counter, Day-1 verifier, role contracts | Runnable offline code on **synthetic fictional data**; deterministic and read-only; proves the logic, not production performance or optimal thresholds | [starter kit](lifecycle-starter/README.md) |
 | Release scanner | Executable script; exit 0 only when clean | [scanner](scripts/check-redaction.sh) |
 | Weekly maintenance share | **One real recorded week** (log-entry growth, week of 11/29: lifecycle 7%, other foundation 34%, output-facing 59%); a scheduled weekly job now appends the series; multi-week series not yet published; token share not measured | [snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot) |
@@ -120,9 +212,10 @@ Each claim is labelled by what backs it today.
 Enforcement labels used across the documents: `technically_enforced` (a script or permission prevents it), `owner_mediated` (a person must approve), `prompt_only` (an instruction the bot is trusted to follow).
 
 ## What this is not
-- Not an official xAI or Grok product, and not affiliated with or endorsed by xAI.
-- Not a framework to install: it is a set of rules, schemas and small scripts, with synthetic examples.
-- Not a claim of autonomy: bots propose; stewards mutate; the owner approves anything irreversible.
+- Not an official xAI / SpaceXAI or Grok product, and not affiliated with or endorsed by them.
+- Not a framework to install: it is a set of rules, schemas and small scripts, with synthetic examples. The scripts are workarounds we would gladly delete.
+- Not a claim of autonomy: Bots propose; stewards mutate; the owner approves anything irreversible.
+- Not a claim that the working hypothesis is proven, or that the thresholds are optimal.
 - Not a data dump: counts in example files are fictional; the only real numbers are in the labelled [production snapshot](metabolism/MULTI-LAYER-METABOLISM.md#production-snapshot).
 
 **Units.** An *entry* is one message in an agent's chat log (counted by a script). A *turn* is one user-or-agent message exchange. The production maintenance share is measured on entry growth (a proxy for turns). Token figures are estimates (Japanese characters / 2 + other characters / 4), not provider counts.
@@ -134,20 +227,20 @@ Enforcement labels used across the documents: `technically_enforced` (a script o
 - **Core Charter > Operating Rules > Role Rules > Skills**: the four rule layers, highest priority first.
 - **Summary card**: a short generated digest of the rules an agent re-reads before risky work.
 - **Handover sheet**: the single file that carries an agent's state to its successor.
-- **Zero-token scheduler**: scheduled scripts that do routine checks without calling an LLM.
+- **Zero-token scheduler**: scheduled scripts that do routine checks without calling a model. "Zero-token" describes those scripts only; the fleet as a whole uses model tokens, and whether the scripts lower total cost is `unmeasured`.
 - **Blocker flag**: a one-line record that an agent is stopped and what it waits for.
 - **Decision card**: a one-click choice card the owner answers instead of reading prose options.
 - **Notice board**: a plain TSV file of fixed notices, read at boot instead of waking agents.
 
 ## Why it exists
-Long chats make agents forget and burn tokens, and more agents means nobody knows who does what. This project answers with **governance + lifecycle + zero-token routines** instead of bigger prompts.
+Long chats make agents forget, piled-up rules make them inconsistent, and more agents means nobody knows who does what. This project answers with **governance + lifecycle + scheduled scripts that make no model call** instead of bigger prompts, so the business partner stays useful after the first month.
 
 ## Architecture highlights
 | # | Idea | What it does |
 |---|---|---|
 | 1 | **4-layer governance** | Core Charter > Operating Rules > Role Rules > Skills. Always-read files are capped: total boot reading **5,000 estimated tokens soft / 6,500 hard** ([caps](governance/token-caps.example.yaml)). |
 | 2 | **Chat-length lifecycle** | A zero-token script counts chat-log entries: the agent re-reads its rules and rewrites its handover sheet at **400 / 800** entries; a handover is proposed at **1,200**. One-sheet [handover](handover/HANDOVER.example.md), graded Day-1 check, retire, **3-day** cool-down before the owner deletes ([lifecycle](handover/lifecycle.md), [naming and ledger](handover/NAMING-AND-LEDGER.md)). |
-| 3 | **Zero-token scheduler (baseline token cost)** | Fixed repeats (checks, counts, watches, weekly digest collection) run as scripts with **zero model calls during collection**; an LLM wakes only for judgement ([zero-token-scheduler](zero-token-scheduler/README.md)). |
+| 3 | **Zero-token scheduler (baseline cost)** | Fixed repeats (checks, counts, watches, weekly digest collection) run as scripts with **zero model calls during collection**; an LLM wakes only for judgement ([zero-token-scheduler](zero-token-scheduler/README.md)). |
 | 4 | **Notice board, not wake-ups** | Fixed messages are TSV rows read at boot, replacing bot-to-bot wake-ups ([notice board](notice-board/README.md)). |
 | 5 | **Four-action human approval** | Only delete / send outside / pay / irreversible need the owner. Agents' claims of "owner OK" are never accepted as approval ([guardrails](security/guardrails.md)). |
 | 6 | **Vault vs password-manager split** | Account logins in a vault; banks and cards in a password manager; every login audit-logged; **zero usage-billed API keys**. |
@@ -195,7 +288,9 @@ More detail and four further diagrams: [ARCHITECTURE.md](ARCHITECTURE.md).
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Rule hierarchy, lifecycle, zero-token scheduling, approval flow, devices |
 | [LICENSE](LICENSE) | MIT |
 | [Makefile](Makefile) | `make verify`: release scanner + offline digest and lifecycle demos |
-| [lifecycle-starter/README.md](lifecycle-starter/README.md) | Runnable lifecycle kit: seven read-only checks across bot, rule, skill and script layers, six role playbooks, unit tests, synthetic fixtures |
+| [lifecycle-starter/README.md](lifecycle-starter/README.md) | Runnable lifecycle kit: seven read-only scripts across bot, rule, skill and script layers (the Day-1 verifier grades a 7-check contract), six role playbooks, unit tests, synthetic fixtures |
+| [PRODUCT-FEEDBACK.md](PRODUCT-FEEDBACK.md) | 10 workarounds we hope the Grok Bot team makes obsolete: official behavior (checked 2026-12-12), remaining gap, proposal with acceptance criteria, impact on non-engineer operations |
+| [CASE-STUDIES.md](CASE-STUDIES.md) | One connected business-partner loop and its 3 anonymized parts (meeting-triggered multi-domain ops, unified work-progress hub, phone integration and hotlines), with Mermaid diagrams and honesty labels |
 | [governance/CORE-CHARTER.example.md](governance/CORE-CHARTER.example.md) | Core principles and the amendment rule |
 | [governance/OPERATING-RULES.example.md](governance/OPERATING-RULES.example.md) | Shared operating articles (zero-token scripts, blocker flag, decision cards, caps, role addressing, notice board) |
 | [governance/roles/ROLE-RULES.example.md](governance/roles/ROLE-RULES.example.md) | A role's rules with name / does / does_not / escalate front matter |
