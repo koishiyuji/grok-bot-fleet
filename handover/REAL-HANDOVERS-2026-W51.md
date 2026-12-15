@@ -1,6 +1,6 @@
 # Real handovers, week starting 2026-12-14 (W51)
 
-Unlike [HANDOVER-WORKED-TRACE.md](HANDOVER-WORKED-TRACE.md), which is synthetic, this is an anonymized record of real handovers in the running fleet. Agent names, role families and generation numbers are replaced with generic descriptions. Times are JST. The weekly numbers they feed into are in [PRODUCTION-LOG.md](../PRODUCTION-LOG.md).
+Unlike [HANDOVER-WORKED-TRACE.md](HANDOVER-WORKED-TRACE.md), which is synthetic, this is an anonymized record of real handovers in the running fleet. Agent names, role families and generation numbers are replaced with generic descriptions.. The weekly numbers they feed into are in [PRODUCTION-LOG.md](../PRODUCTION-LOG.md).
 
 Honest note on how these two are counted: they are recorded through the registration (birth) records and the roster ledger showing the predecessor archived, not through a final sign-off in the stage log. They are counted as completed in [PRODUCTION-LOG.md](../PRODUCTION-LOG.md), and their first-try / failure split is `unmeasured`.
 
@@ -13,10 +13,10 @@ Two generational handovers completed on 2026-12-14 and 2026-12-15. Both followed
 | | Handover A | Handover B |
 |---|---|---|
 | Who | an operations agent, generation N -> N+1 | a second operations agent, generation N -> N+1 |
-| Owner approval on the decision card | 2026-12-14 17:56 | 2026-12-15 07:08 |
+| Owner approval on the decision card | 2026-12-14 | 2026-12-15 |
 | Successor registered in the roster ledger | after owner approval | after owner approval |
 | Welcome message to the successor | sent | sent |
-| Cleanup role: "safe to delete" confirmed, predecessor archived | 2026-12-14 20:15 | 2026-12-15 07:33 |
+| Cleanup role: "safe to delete" confirmed, predecessor archived | 2026-12-14 | 2026-12-15 |
 | Ledger trail | roster ledger git history | roster ledger git history |
 
 ```mermaid
@@ -38,7 +38,7 @@ sequenceDiagram
 
 ## The next morning's ledger run
 
-The automated daily ledger run at 2026-12-15 07:43 recorded:
+The automated daily ledger run at 2026-12-15 recorded:
 
 | Field | Value |
 |---|---|
