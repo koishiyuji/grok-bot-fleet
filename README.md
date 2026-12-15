@@ -13,6 +13,8 @@ Each part was built separately, to fix one daily friction. Grok Bot is what conn
 
 The Bots prepare and carry out permitted work. The owner keeps four kinds of decisions: delete, send outside, pay, and anything irreversible. He reads short reports in Japanese and answers one-click decision cards.
 
+**Production log:** weekly measured numbers, with `unmeasured` where there is no reliable data, are in [PRODUCTION-LOG.md](PRODUCTION-LOG.md). This week's anonymized real handover record: [handover/REAL-HANDOVERS-2026-W51.md](handover/REAL-HANDOVERS-2026-W51.md).
+
 > Built and operated with Grok Bot by a non-engineer, using AI coding tools: he specified, ran and checked the scripts. The 77 unit tests prove the starter kit's logic, not the business thesis. Not an official xAI / SpaceXAI or Grok product.
 
 ### 90-Second Visual Overview
