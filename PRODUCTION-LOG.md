@@ -38,7 +38,7 @@ Management overhead = the share of agents' conversation activity spent on infras
 | 2026-12-07 | 29.5% (13/44)* | unmeasured | unmeasured | 39.2% (6848/17477) | unmeasured | 4 |
 | 2026-12-14 | 31.8% (14/44) | 44.7% (17/38) | 66.0% (33/50) | 61.0% (981/1609) | unmeasured | 4 |
 
-Counting rules: a handover is *completed* when its stage log reaches the final sign-off; *first-try* = completed with no repeated stage, no in-pair fix and no failure keyword anywhere in its log; failures/retries = all other completed or aborted handovers. Stage logs exist since 2026-12-02; earlier weeks are counted from birth records only, so the first-try/failure split is unmeasured there.
+Counting rules: a handover is *completed* when its stage log reaches the final sign-off or, when no stage-log sign-off exists, when the birth/registration record shows the predecessor archived. Such birth-record-only completions are counted, but their first-try/failure split is `unmeasured`. A handover whose predecessor is archived but whose stage log has no final sign-off yet is not counted as completed; it appears in the 'still in progress' column. *first-try* = completed with a stage log and no repeated stage, no in-pair fix and no failure keyword anywhere in its log; failures/retries = all other stage-logged completed or aborted handovers. Stage logs exist since 2026-12-02; earlier weeks are counted from birth records only, so the first-try/failure split is unmeasured there.
 
 \* = tracked-agent subset only (no roster snapshot existed for that week; the tracked set grew from 33 to 45 agents on 2026-12-09, so starred values are not comparable with later weeks).
 
@@ -46,8 +46,14 @@ unmeasured = no reliable local data yet (never estimated); 0 means measured zero
 
 ## Week notes
 
+### Week starting 2026-12-07
+
+- All 6 completed handovers are backed by a stage-log final sign-off, which is why the first-try (6) and failure (0) cells are measured for this week. Four handovers started this week had not reached a stage-log final sign-off by the end of the week (column "still in progress": 4).
+
 ### Week starting 2026-12-14 (partial, as of 2026-12-15)
 
-- Two generational handovers completed; the record is in [handover/REAL-HANDOVERS-2026-W51.md](handover/REAL-HANDOVERS-2026-W51.md).
+- Two generational handovers counted as completed; the record is in [handover/REAL-HANDOVERS-2026-W51.md](handover/REAL-HANDOVERS-2026-W51.md). Both are birth-record-only completions: the registration record shows the predecessor archived, but there is no stage-log final sign-off for them. They are counted, and their first-try / failure split is `unmeasured`.
+- Counting-rule wording clarified this week (birth-record-only completions are now stated explicitly); no past number was changed.
+- Four other handovers (the same four still in progress in the previous week) have an archived predecessor but no stage-log final sign-off yet. They are not counted as completed and appear in the "still in progress" column (4).
 - Concurrent changes: a three-field house-rules slip added to the handoff note; house-rules tidy-up made part of every handover for all role families.
 - Not yet measured: first-try / failure split for this week, human corrections, deliverables, token / cost share.
