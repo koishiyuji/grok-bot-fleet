@@ -15,6 +15,8 @@ The Bots prepare and carry out permitted work. The owner keeps four kinds of dec
 
 **Production log:** weekly measured numbers, with `unmeasured` where there is no reliable data, are in [PRODUCTION-LOG.md](PRODUCTION-LOG.md). This week's anonymized real handover record: [handover/REAL-HANDOVERS-2026-W51.md](handover/REAL-HANDOVERS-2026-W51.md).
 
+**Start with 1 bot:** [QUICKSTART.md](QUICKSTART.md) walks through a 15-minute, 3-file setup using the offline starter kit.
+
 > Built and operated with Grok Bot by a non-engineer, using AI coding tools: he specified, ran and checked the scripts. The 77 unit tests prove the starter kit's logic, not the business thesis. Not an official xAI / SpaceXAI or Grok product.
 
 ### 90-Second Visual Overview
@@ -123,6 +125,8 @@ If you read only three product proposals: [approval receipts (#6)](PRODUCT-FEEDB
 Honest reading: about one foundation role for every 1.6 output roles is **not small**. The fleet grew organically, and a new fleet should not copy that ratio. In the one recorded week, lifecycle upkeep was 7% of chat-log activity, but all foundation work together was about 41%. Upkeep is pushed into scripts for that reason: **53 of 54 distinct scheduled jobs make no model call** (measured 2026-12-11; whether this lowers total cost is `unmeasured`), and the foundation team page lists which roles can be merged at small scale. The 69 completed handovers are inferred from generation numbers, not read from an event log.
 
 ## Starting small: compact core (5 to 10 bots)
+
+*Have only one bot today? Start with [QUICKSTART.md](QUICKSTART.md) (3 files, 15 minutes, zero model calls).*
 A fleet of 5 to 10 bots needs only four things. Everything else in this repository is what you add when scale demands it.
 
 | # | Piece | Minimum form |
@@ -294,6 +298,8 @@ More detail and four further diagrams: [ARCHITECTURE.md](ARCHITECTURE.md).
 | Path | What is inside |
 |---|---|
 | [README.md](README.md) | This overview |
+| [QUICKSTART.md](QUICKSTART.md) | Start with 1 bot in 15 minutes: 3-file boot set, zero-token cap check, first handover, and scale triggers |
+| [PRODUCTION-LOG.md](PRODUCTION-LOG.md) | Weekly measured production indicators (7 fixed metrics + separated management-overhead axes) |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Rule hierarchy, lifecycle, zero-token scheduling, approval flow, devices |
 | [LICENSE](LICENSE) | MIT |
 | [Makefile](Makefile) | `make verify`: release scanner + offline digest and lifecycle demos |
