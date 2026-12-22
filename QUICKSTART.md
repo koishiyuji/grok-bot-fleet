@@ -66,6 +66,7 @@ Long conversations accumulate stale context and drift. Our operating policy nudg
      --input lifecycle-starter/examples/handover_gate_pass.json
    ```
    Confirm the predecessor has **0 enabled routines**, the successor owns the expected routines, webhooks are repointed, and the predecessor's archive is saved.
+   > **Lesson from a real handover (2026-12-17):** a bot cannot page back through its own past chat, so the predecessor cannot write its own archive from it. During the handover, the successor exports the predecessor's chat archive instead.
 5. **Cool-down for 72 hours before deleting** the retired predecessor (`--stage delete`), and delete only after explicit owner confirmation.
 
 ## Step 5: When to scale beyond 1 bot
