@@ -31,6 +31,8 @@ An intervention is judged only by the before / after movement of these same fixe
 | 2026-12-14 | 44 | 2 | unmeasured | unmeasured | unmeasured | 61.0% (981/1609) | unmeasured |
 | 2026-12-14 (closed) | 45* | 2 | unmeasured | unmeasured | unmeasured | 52.8% (6399/12130) | unmeasured |
 | 2026-12-21 | 46 | 0 | 0 | 0 | unmeasured | 18.4% (282/1534) | unmeasured |
+| 2026-12-21 (closed) | 49* | 5 | unmeasured | unmeasured | unmeasured | 28.0% (5735/20473) | unmeasured |
+| 2026-12-28 | 51 | 0 | 0 | 0 | unmeasured | 27.2% (2028/7453) | unmeasured |
 
 Management overhead = the share of agents' conversation activity spent on infrastructure/management roles versus all activity (each agent is classified by its role tag at the end of the week). The axes below are measured separately and never blended.
 
@@ -42,10 +44,12 @@ Management overhead = the share of agents' conversation activity spent on infras
 | 2026-12-14 | 31.8% (14/44) | 44.7% (17/38) | 66.0% (33/50) | 61.0% (981/1609) | unmeasured | 4 |
 | 2026-12-14 (closed) | 33.3% (15/45)* | unmeasured | unmeasured | 52.8% (6399/12130) | unmeasured | 6 |
 | 2026-12-21 | 32.6% (15/46) | 51.2% (22/43) | 60.7% (34/56) | 18.4% (282/1534) | unmeasured | 6 |
+| 2026-12-21 (closed) | 30.6% (15/49)* | unmeasured | unmeasured | 28.0% (5735/20473) | unmeasured | 13 |
+| 2026-12-28 | 29.4% (15/51) | 37.3% (25/67) | 59.7% (37/62) | 27.2% (2028/7453) | unmeasured | 14 |
 
 Counting rules: a handover is *completed* when its stage log reaches the final sign-off or, when no stage-log sign-off exists, when the birth/registration record shows the predecessor archived. Such birth-record-only completions are counted, but their first-try/failure split is `unmeasured`. A handover whose predecessor is archived but whose stage log has no final sign-off yet is not counted as completed; it appears in the 'still in progress' column. *first-try* = completed with a stage log and no repeated stage, no in-pair fix and no failure keyword anywhere in its log; failures/retries = all other stage-logged completed or aborted handovers. Stage logs exist since 2026-12-02; earlier weeks are counted from birth records only, so the first-try/failure split is unmeasured there.
 
-\* = tracked-agent subset only (no roster snapshot existed for that week; the tracked set grew from 33 to 45 agents on 2026-12-09, so starred values are not comparable with later weeks). The `2026-12-14 (closed)` row carries `*` because its bot count comes from the tracked-agent count, not from a full roster snapshot.
+\* = tracked-agent subset only (no roster snapshot existed for that week; the tracked set grew from 33 to 45 agents on 2026-12-09, so starred values are not comparable with later weeks). The `2026-12-14 (closed)` and `2026-12-21 (closed)` rows carry `*` because their bot counts come from the tracked-agent count, not from a full roster snapshot.
 
 unmeasured = no reliable local data yet (never estimated); 0 means measured zero. Human corrections and deliverables are recorded only through an explicit log hook; routine and headcount snapshots exist only for weeks in which they were saved.
 
@@ -78,3 +82,21 @@ unmeasured = no reliable local data yet (never estimated); 0 means measured zero
 - Six handovers remain in progress from prior weeks; 0 completed so far this week.
 - Concurrent changes: unified local-executor rule update across the charter, operating rules, skills, and role rules; automated daily ledger snapshots ran 7 consecutive days with 0 anomalies.
 - Not yet measured: human corrections, deliverables, token / cost share.
+
+### Week starting 2026-12-21 (closed; appended separately, the published partial row above is kept)
+
+- The published partial row (18.4% activity share on 1,534 entries, logged on 2026-12-22) is left unchanged. Management activity share finished the week at **28.0% (5735/20473)**, down from 52.8% in the closed 2026-12-14 week. Activity volume also grew (20,473 entries vs 12,130), so the share fell partly because non-management activity rose; we do not claim a cause.
+- **5 generational handovers completed** (0 were counted at the partial snapshot). Their first-try / failure split is `unmeasured`. Handovers still in progress at week end rose to **13** (from 6): several roles were handed over in batches, and more were started than were signed off.
+- No routine snapshot was saved at week close, so routine-share and token-0 columns are `unmeasured`.
+- Two small real failures from this week are written up in [POSTMORTEMS-2026-W52.md](POSTMORTEMS-2026-W52.md); one is fixed, one is still open.
+- Concurrent changes: batch handovers across several management roles; new-bot intake rules tightened; two lightweight security checks added to the skill-writing and file-audit procedures.
+- Not yet measured: first-try / failure split, routine snapshot at week close, human corrections, deliverables, token / cost share.
+
+### Week starting 2026-12-28 (partial, as of 2026-12-29)
+
+- Partial week (two days of activity: 2,028 / 7,453 entries, 27.2% management activity share; percentages can swing until the week closes).
+- Live fleet count is **51 active bots** (15 in management/infrastructure roles, 29.4% headcount share). Management LLM routine share is **37.3% (25/67)**, down from 51.2% (22/43) a week earlier, mostly because non-management LLM routines grew; **59.7% (37/62)** of management routines run at zero tokens.
+- 0 handovers completed so far this week; 14 in progress.
+- The daily automated ledger ran every morning this week so far with status `ok`; newly created bots not yet mapped to a role are flagged as anomalies each day until they are mapped.
+- Not yet measured: human corrections, deliverables, token / cost share.
+
